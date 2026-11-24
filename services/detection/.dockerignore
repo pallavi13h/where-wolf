@@ -31,3 +31,9 @@ requirements-lock-windows.txt
 .env
 *.log
 runs/
+
+# Docker deployment artifacts
+*.tar
+*.tar.gz
+*.tar.sha256
+build.log
