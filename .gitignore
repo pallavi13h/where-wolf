@@ -36,3 +36,13 @@ Thumbs.db
 
 # Local deployment model artifacts
 services/detection/models/
+
+# Docker build artifacts
+*.tar
+*.tar.gz
+*.tar.sha256
+build.log
+
+# Temporary camera test images
+services/detection/test.jpg
+services/detection/normal.jpg
