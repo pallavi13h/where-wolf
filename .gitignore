@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model artifacts
+*.pt
+*.onnx
+*.tflite
+*_ncnn_model/
+artifacts/
+
+# Training data and outputs
+datasets/
+runs/
+
+# Environment variables
+.env
+
+# Docker archives
+*.tar
+*.tar.gz
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
