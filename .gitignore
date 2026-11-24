@@ -33,3 +33,6 @@ runs/
 # OS
 Thumbs.db
 .DS_Store
+
+# Local deployment model artifacts
+services/detection/models/
