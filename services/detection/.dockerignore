@@ -1,0 +1,39 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+
+# Testing
+tests/
+requirements-dev.txt
+requirements-lock-windows.txt
+
+# Git and IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Unused model formats
+**/*.pt
+**/*.onnx
+
+# Archives
+**/*.zip
+**/*.tar
+**/*.tar.gz
+
+# Environment and logs
+.env
+*.log
+runs/
+
+# Docker deployment artifacts
+*.tar
+*.tar.gz
+*.tar.sha256
+build.log
