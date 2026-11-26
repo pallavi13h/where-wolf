@@ -22,9 +22,11 @@ runs/
 # Environment variables
 .env
 
-# Docker archives
+# Docker build and deployment artifacts
 *.tar
 *.tar.gz
+*.tar.sha256
+build.log
 
 # IDE
 .vscode/
@@ -34,15 +36,17 @@ runs/
 Thumbs.db
 .DS_Store
 
-# Local deployment model artifacts
+# E1 local model artifacts
 services/detection/models/
 
-# Docker build artifacts
-*.tar
-*.tar.gz
-*.tar.sha256
-build.log
-
-# Temporary camera test images
+# E1 temporary test images
 services/detection/test.jpg
 services/detection/normal.jpg
+
+# E2 local model artifacts
+services/detection-native/models/
+
+# E2 temporary test images
+services/detection-native/test.jpg
+services/detection-native/letterboxed.jpg
+services/detection-native/e2_prediction.jpg

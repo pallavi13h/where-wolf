@@ -1,0 +1,46 @@
+{
+    "E1": {
+        "model": "YOLO11n",
+        "backend": "ncnn",
+        "image_width": 640,
+        "image_height": 480,
+        "detection_count": 1,
+        "inference_time_ms": 27.56,
+        "total_latency_ms": 913.11,
+        "detections": [
+            {
+                "class_id": 59,
+                "class_name": "bed",
+                "confidence": 0.7562,
+                "bounding_box": {
+                    "x1": 0.41,
+                    "y1": 17.48,
+                    "x2": 543.85,
+                    "y2": 471.05
+                }
+            }
+        ]
+    },
+    "E2": {
+        "model": "YOLO11n",
+        "backend": "native-ncnn",
+        "image_width": 640,
+        "image_height": 480,
+        "detection_count": 1,
+        "inference_time_ms": 30.85,
+        "total_latency_ms": 36.12,
+        "detections": [
+            {
+                "class_id": 59,
+                "class_name": "bed",
+                "confidence": 0.7562,
+                "bounding_box": {
+                    "x1": 0.41,
+                    "y1": 17.48,
+                    "x2": 543.85,
+                    "y2": 471.05
+                }
+            }
+        ]
+    }
+}
