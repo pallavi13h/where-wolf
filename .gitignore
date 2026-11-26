@@ -50,3 +50,54 @@ services/detection-native/models/
 services/detection-native/test.jpg
 services/detection-native/letterboxed.jpg
 services/detection-native/e2_prediction.jpg
+
+# E3 Rust compilation artifacts
+services/detection-rust/target/
+
+# E3 native library build artifacts
+services/detection-rust/native/build/
+services/detection-rust/native/install/
+
+# E3 local model artifacts
+services/detection-rust/models/
+
+# E3 Rust compilation artifacts
+services/detection-rust/target/
+
+# E3 NCNN source and compiled artifacts
+services/detection-rust/native/ncnn/
+services/detection-rust/native/build/
+services/detection-rust/native/install/
+
+# E3 local model artifacts
+services/detection-rust/models/
+
+# E3 temporary test images
+services/detection-rust/test.jpg
+services/detection-rust/letterboxed.png
+
+# E3 temporary prediction output
+services/detection-rust/prediction.json
+
+# E3 Rust compilation artifacts
+services/detection-rust/target/
+
+# E3 NCNN source and compilation artifacts
+services/detection-rust/native/ncnn/
+services/detection-rust/native/build/
+services/detection-rust/native/install/
+
+# E3 local model artifacts
+services/detection-rust/models/
+
+# E3 temporary experimental artifacts
+services/detection-rust/test.jpg
+services/detection-rust/letterboxed.png
+services/detection-rust/prediction.json
+services/detection-rust/e2_input.f32
+
+# Docker deployment artifacts
+*.tar
+*.tar.gz
+*.tar.sha256
+build.log

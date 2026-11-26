@@ -1,0 +1,47 @@
+# Version control
+.git
+.gitignore
+
+# Existing compilation artifacts
+target/
+
+# Native source and AMD64 build artifacts
+native/
+
+# Development files
+Dockerfile.dev
+.venv/
+.vscode/
+.idea/
+
+# Automated tests
+tests/
+__pycache__/
+.pytest_cache/
+
+# Temporary experimental files
+test.jpg
+letterboxed.png
+prediction.json
+e2_input.f32
+
+# Documentation
+*.md
+
+# Unnecessary model files
+**/*.pt
+**/*.onnx
+**/*.tflite
+**/model_ncnn.py
+**/metadata.yaml
+
+# Deployment artifacts
+*.tar
+*.tar.gz
+*.sha256
+
+# Build logs
+*.log
+
+# Environment files
+.env

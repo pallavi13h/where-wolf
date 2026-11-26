@@ -1,0 +1,22 @@
+FROM rust:1-trixie
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    ninja-build \
+    git \
+    pkg-config \
+    clang \
+    libclang-dev \
+    && rm -rf /var/lib/apt/lists/*
+    
+RUN rustup component add rustfmt clippy
+
+WORKDIR /workspace
+
+ENV LD_LIBRARY_PATH=/workspace/native/install/lib
+
+CMD ["bash"]
