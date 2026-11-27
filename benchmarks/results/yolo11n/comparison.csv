@@ -1,0 +1,47 @@
+Metric,Unit,E1,E2,E3
+Programming language,,Python,Python,Rust
+Inference framework,,Ultralytics NCNN,Direct NCNN,Direct NCNN
+Model,,YOLO11n,YOLO11n,YOLO11n
+Docker disk usage,MB,2400,848,210
+Docker content size,MB,549,217,55.4
+Benchmark duration,s,600,600,600.01
+Target FPS,FPS,2,2,2
+Actual FPS,FPS,2,2,2
+Successful requests,count,1200,1200,1200
+Failed requests,count,0,0,0
+Missed requests,count,0,0,0
+Resource samples,count,120,120,120
+Average host CPU,%,27.688,27.402,25.98
+Peak host CPU,%,39.43,38.67,28.39
+Average container CPU,%,96.17,94.46,89.451
+Peak container CPU,%,141.29,135.52,97.15
+Container CPU standard deviation,percentage points,16.228,14.869,2.205
+Average normalized container CPU,%,24.043,23.615,22.363
+Average host RAM,MiB,881.433,667.21,622.539
+Peak host RAM,MiB,897.85,681,628.16
+Average container RAM,MiB,318.26,172.245,54.376
+Peak container RAM,MiB,329.69,184.62,54.82
+Container RAM standard deviation,MiB,1.865,2.438,0.17
+Average total container memory,MiB,318.26,197.652,54.376
+Starting temperature,Celsius,47.225,47.225,46.738
+Average temperature,Celsius,53.848,53.142,53.207
+Maximum temperature,Celsius,56.965,56.965,55.991
+Final temperature,Celsius,56.478,55.504,54.53
+Temperature increase,Celsius,9.25,8.28,7.79
+Average CPU frequency,MHz,1717.5,1726.667,1726.667
+Average inference latency,ms,130.577,129.708,120.524
+Median inference latency,ms,118.155,118.22,117.675
+P95 inference latency,ms,161.72,158.46,143.46
+P99 inference latency,ms,426.19,414.47,165.11
+Maximum inference latency,ms,434.95,442.6,288.66
+Inference latency standard deviation,ms,52.228,50.108,14.63
+Average service latency,ms,145.452,140.69,151.76
+Average HTTP latency,ms,153.462,149.014,154.779
+Average camera pipeline latency,ms,170.08,165.559,171.646
+Median camera pipeline latency,ms,155.398,152.19,166.326
+P95 camera pipeline latency,ms,222.384,213.601,215.336
+P99 camera pipeline latency,ms,468.9,458.872,242.107
+Maximum camera pipeline latency,ms,478.968,508.831,337.403
+Camera pipeline latency standard deviation,ms,54.239,51.883,19.651
+Initial throttling flags,,0x0,0x0,0x0
+Final throttling flags,,0x0,0x0,0x0
