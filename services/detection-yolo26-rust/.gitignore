@@ -1,0 +1,31 @@
+# Rust compilation artifacts
+/target/
+
+# NCNN source and compilation artifacts
+/native/
+
+# Python development environment
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Model artifacts
+*_ncnn_model/
+*.pt
+*.bin
+
+# Temporary validation files
+test.jpg
+letterboxed.png
+prediction.json
+e2_input.f32
+e4_input.f32
+e4_predictions.json
+e5_predictions.json
+
+# Environment files
+.env
+
+# Build logs
+*.log

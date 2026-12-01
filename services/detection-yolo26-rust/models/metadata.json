@@ -1,0 +1,60 @@
+{
+    "model": "yolo26n",
+    "version": "0.5.0",
+    "experiments": [
+        "E4",
+        "E5"
+    ],
+    "dataset": "coco128.yaml",
+    "training_config": {
+        "model": "yolo26n.pt",
+        "dataset": "coco128.yaml",
+        "epochs": 20,
+        "imgsz": 320,
+        "batch": 16,
+        "workers": 8,
+        "patience": 100,
+        "seed": 42,
+        "optimizer": "auto",
+        "project": "/content/where-wolf",
+        "name": "yolo26n-coco128"
+    },
+    "completed_epochs": 20,
+    "training_time_seconds": 57.5886,
+    "ultralytics_version": "8.4.224",
+    "torch_version": "2.14.1+cu130",
+    "metrics_source": "Final training epoch CSV",
+    "metrics": {
+        "precision": 0.7147,
+        "recall": 0.5222,
+        "map50": 0.60721,
+        "map50_95": 0.45228
+    },
+    "deployment": {
+        "backend": "rust-ncnn",
+        "input_shape": [
+            3,
+            320,
+            320
+        ],
+        "output_shape": [
+            84,
+            2100
+        ],
+        "output_dtype": "float32",
+        "num_classes": 80,
+        "end2end": false,
+        "confidence_threshold": 0.4,
+        "iou_threshold": 0.45,
+        "external_nms": true,
+        "ncnn_source_release": "20261020",
+        "ncnn_source_commit": "7e36d25cb153092ba87a60530455c7376fedf452",
+        "language": "Rust",
+        "interface": "NCNN C API / FFI"
+    },
+    "sha256": {
+        "model.ncnn.bin": "d7dbdcc628e4ff10d801f61ec536ae4d8958975c0e9154d669c174a79e88128d",
+        "model.ncnn.param": "906bfc2faab37ce4f351cd31dd3247e74e1c4c48b65fc2f133bdd477e52a9159",
+        "metadata.yaml": "d37e758c6e544be6de95fa66fa0231e127bac233e7c51cf623e6d77e67437fd8"
+    }
+}
