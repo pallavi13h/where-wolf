@@ -1,0 +1,1 @@
+elapsed_seconds,host_cpu_percent,container_cpu_percent,container_cpu_normalized_percent,host_ram_mib,host_ram_percent,container_memory_total_mib,container_ram_mib,temperature_c,cpu_frequency_mhz,throttling
