@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+
+# Development and testing
+tests/
+test_*.py
+inspect_model.py
+compare_e1_e2.py
+comparison_results.json
+requirements-dev.txt
+requirements-lock-windows.txt
+
+# Temporary images
+*.jpg
+*.jpeg
+*.png
+
+# Unnecessary model formats
+**/*.pt
+**/*.onnx
+**/model_ncnn.py
+
+# Deployment archives
+*.zip
+*.tar
+*.tar.gz
+*.sha256
+
+# Development artifacts
+.git/
+.gitignore
+.vscode/
+.idea/
+.env
+*.log

@@ -1,0 +1,22 @@
+{
+    "experiments": [
+        "E4",
+        "E5"
+    ],
+    "model": "yolo26n.pt",
+    "dataset": "coco128.yaml",
+    "epochs": 20,
+    "image_size": 320,
+    "batch_size": 16,
+    "seed": 42,
+    "backend": "ncnn",
+    "confidence_threshold": 0.4,
+    "iou_threshold": 0.45,
+    "ultralytics_version": "8.4.224",
+    "torch_version": "2.14.1+cu130",
+    "output_shape": [
+        84,
+        2100
+    ],
+    "output_dtype": "float32"
+}

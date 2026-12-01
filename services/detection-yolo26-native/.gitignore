@@ -1,0 +1,25 @@
+cat > services/detection-yolo26-native/.gitignore <<'EOF'
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Model binaries
+*_ncnn_model/
+*.pt
+*.bin
+
+# Temporary test images
+test.jpg
+test_original.jpg
+letterboxed.jpg
+e2_prediction.jpg
+e4_prediction.jpg
+
+# Temporary validation outputs
+native_predictions.json
+reference_predictions.json
+EOF
