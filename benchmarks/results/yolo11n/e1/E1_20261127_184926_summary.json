@@ -1,0 +1,126 @@
+{
+    "experiment": "E1",
+    "stop_reason": "Completed",
+    "duration_seconds": 600.0,
+    "target_fps": 2.0,
+    "target_requests": 1200,
+    "attempted_requests": 1200,
+    "missed_requests": 0,
+    "successful_requests": 1200,
+    "failed_requests": 0,
+    "actual_fps": 2.0,
+    "resource_samples": 120,
+    "starting_temperature": 47.225,
+    "final_temperature": 56.478,
+    "temperature_increase": 9.25,
+    "initial_throttling": "0x0",
+    "final_throttling": "0x0",
+    "host_cpu_percent": {
+        "mean": 27.688,
+        "median": 25.975,
+        "minimum": 24.5,
+        "maximum": 39.43,
+        "std_dev": 4.256,
+        "p95": 37.92,
+        "p99": 39.27
+    },
+    "container_cpu_percent": {
+        "mean": 96.17,
+        "median": 89.525,
+        "minimum": 85.22,
+        "maximum": 141.29,
+        "std_dev": 16.228,
+        "p95": 135.98,
+        "p99": 139.3
+    },
+    "container_cpu_normalized_percent": {
+        "mean": 24.043,
+        "median": 22.38,
+        "minimum": 21.31,
+        "maximum": 35.32,
+        "std_dev": 4.057,
+        "p95": 34.0,
+        "p99": 34.82
+    },
+    "host_ram_mib": {
+        "mean": 881.433,
+        "median": 880.705,
+        "minimum": 873.73,
+        "maximum": 897.85,
+        "std_dev": 4.085,
+        "p95": 889.0,
+        "p99": 896.8
+    },
+    "container_memory_total_mib": {
+        "mean": 318.26,
+        "median": 317.98,
+        "minimum": 316.45,
+        "maximum": 329.69,
+        "std_dev": 1.865,
+        "p95": 318.38,
+        "p99": 329.62
+    },
+    "container_ram_mib": {
+        "mean": 318.26,
+        "median": 317.98,
+        "minimum": 316.45,
+        "maximum": 329.69,
+        "std_dev": 1.865,
+        "p95": 318.38,
+        "p99": 329.62
+    },
+    "temperature_c": {
+        "mean": 53.848,
+        "median": 54.53,
+        "minimum": 46.251,
+        "maximum": 56.965,
+        "std_dev": 2.399,
+        "p95": 56.478,
+        "p99": 56.965
+    },
+    "cpu_frequency_mhz": {
+        "mean": 1717.5,
+        "median": 1800.0,
+        "minimum": 700.0,
+        "maximum": 1800.0,
+        "std_dev": 289.73,
+        "p95": 1800.0,
+        "p99": 1800.0
+    },
+    "inference_ms": {
+        "mean": 130.577,
+        "median": 118.155,
+        "minimum": 102.41,
+        "maximum": 434.95,
+        "std_dev": 52.228,
+        "p95": 161.72,
+        "p99": 426.19
+    },
+    "service_latency_ms": {
+        "mean": 145.452,
+        "median": 132.275,
+        "minimum": 115.62,
+        "maximum": 454.16,
+        "std_dev": 52.961,
+        "p95": 184.25,
+        "p99": 442.79
+    },
+    "http_latency_ms": {
+        "mean": 153.462,
+        "median": 139.862,
+        "minimum": 122.677,
+        "maximum": 462.62,
+        "std_dev": 53.463,
+        "p95": 196.099,
+        "p99": 452.657
+    },
+    "camera_pipeline_ms": {
+        "mean": 170.08,
+        "median": 155.398,
+        "minimum": 137.862,
+        "maximum": 478.968,
+        "std_dev": 54.239,
+        "p95": 222.384,
+        "p99": 468.9
+    }
+}
