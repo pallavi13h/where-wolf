@@ -1,0 +1,49 @@
+{
+  "model": "YOLO26n",
+  "classes": {
+    "0": "Wolf",
+    "1": "Dog",
+    "2": "Fox"
+  },
+  "imgsz": 320,
+  "precision": "FP32",
+  "backend": "native NCNN",
+  "end2end": false,
+  "output_shape": [
+    7,
+    2100
+  ],
+  "input_blob": "in0",
+  "output_blob": "out0",
+  "dataset_sha256": "c21420bde04336171db97369e139ea73bc65566a33084d525fe141152705a1ab",
+  "ultralytics": "8.4.224",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "mode": "train",
+  "confidence": 0.4,
+  "iou": 0.45,
+  "backend_comparison": {
+    "pytorch": {
+      "metrics/precision(B)": 0.8083347536595659,
+      "metrics/recall(B)": 0.5779818149136078,
+      "metrics/mAP50(B)": 0.5855762432586095,
+      "metrics/mAP50-95(B)": 0.4056216528508239,
+      "fitness": 0.4056216528508239
+    },
+    "ncnn": {
+      "metrics/precision(B)": 0.8534752458031908,
+      "metrics/recall(B)": 0.5846422338568935,
+      "metrics/mAP50(B)": 0.7412203465433637,
+      "metrics/mAP50-95(B)": 0.5749637427701778,
+      "fitness": 0.5749637427701778
+    },
+    "agreement": {
+      "matched": 179,
+      "unmatched_pytorch": 0,
+      "unmatched_ncnn": 0,
+      "mean_matched_iou": 0.9999993546714996,
+      "mean_abs_confidence_delta": 3.8326785551103135e-07
+    },
+    "confidence": 0.4
+  }
+}

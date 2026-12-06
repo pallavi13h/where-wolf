@@ -1,0 +1,81 @@
+{
+  "seed": 42,
+  "sources": {
+    "D1": [
+      "systembiolab",
+      "wolf_test",
+      1,
+      1302
+    ],
+    "D2": [
+      "artificial-intelligence",
+      "animal_detection-gmigs",
+      2,
+      79
+    ],
+    "D3": [
+      "yolo-class-for-hackathon",
+      "wild-animal-detection-syht9",
+      7,
+      1673
+    ],
+    "D4": [
+      "raicom",
+      "wolf-2wlld",
+      1,
+      300
+    ],
+    "D5": [
+      "dogbreeddetection",
+      "actual-dog-breed-detection",
+      3,
+      1200
+    ]
+  },
+  "aliases": {
+    "D1": {
+      "wolf": 0
+    },
+    "D2": {
+      "wolf": 0
+    },
+    "D3": {
+      "wolf": 0,
+      "fox": 2
+    },
+    "D4": {
+      "wolf": 0
+    },
+    "D5": {
+      "labrador": 1,
+      "husky": 1,
+      "german shepherd": 1
+    }
+  },
+  "class_names": {
+    "0": "Wolf",
+    "1": "Dog",
+    "2": "Fox"
+  },
+  "phash_threshold": 6,
+  "max_per_group": 3,
+  "max_side": 1600,
+  "train_only": [
+    "D1",
+    "D4"
+  ],
+  "approved_negatives": [],
+  "excluded_uids": [],
+  "excluded_groups": [],
+  "train_caps": {
+    "0": null,
+    "1": null,
+    "2": null
+  },
+  "limitations": [
+    "Heuristic duplicate grouping; camera and source provenance incomplete",
+    "Species and annotation completeness not exhaustively reviewed",
+    "No verified negatives unless explicitly approved",
+    "Prototype only; outdoor validation required"
+  ]
+}

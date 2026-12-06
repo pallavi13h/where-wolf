@@ -1,0 +1,176 @@
+{
+  "demo_mode": true,
+  "background_evaluation": "not_tested",
+  "seed": 42,
+  "sources": {
+    "D1": [
+      "systembiolab",
+      "wolf_test",
+      1,
+      1302
+    ],
+    "D2": [
+      "artificial-intelligence",
+      "animal_detection-gmigs",
+      2,
+      79
+    ],
+    "D3": [
+      "yolo-class-for-hackathon",
+      "wild-animal-detection-syht9",
+      7,
+      1673
+    ],
+    "D4": [
+      "raicom",
+      "wolf-2wlld",
+      1,
+      300
+    ],
+    "D5": [
+      "dogbreeddetection",
+      "actual-dog-breed-detection",
+      3,
+      1200
+    ],
+    "D6": [
+      "wolferkennung",
+      "wolf-detection-khurt",
+      3,
+      1130
+    ],
+    "D7": [
+      "pavan-g",
+      "wolf-2gw3j",
+      1,
+      774
+    ],
+    "D8": [
+      "mgr-l8rhf",
+      "animals-0ozxe",
+      1,
+      12436
+    ],
+    "D9": [
+      "project-d4kos",
+      "animal_redfox",
+      1,
+      235
+    ],
+    "D10": [
+      "charlie-cf1fe",
+      "finding-fox-s0fvb",
+      1,
+      333
+    ],
+    "D11": [
+      "xitation",
+      "foxes-vq919",
+      1,
+      355
+    ],
+    "D12": [
+      "animal-fdy4a",
+      "fox-aifjp",
+      1,
+      1298
+    ],
+    "D13": [
+      "sids-garage",
+      "fox-7zbyz",
+      2,
+      399
+    ],
+    "D14": [
+      "kit315-xelnm",
+      "dog-detection-a5b00",
+      1,
+      894
+    ],
+    "D15": [
+      "huynhs-workspace-j9wwf",
+      "dog_dataset-pj70g",
+      1,
+      6102
+    ],
+    "D16": [
+      "projet-informatique",
+      "wolf-and-dog-detection",
+      1,
+      1
+    ]
+  },
+  "aliases": {
+    "wolf": 0,
+    "wolves": 0,
+    "graywolf": 0,
+    "greywolf": 0,
+    "canislupus": 0,
+    "europeanwolf": 0,
+    "dog": 1,
+    "dogs": 1,
+    "germanshepherd": 1,
+    "germanshepherddog": 1,
+    "husky": 1,
+    "siberianhusky": 1,
+    "labrador": 1,
+    "labradorretriever": 1,
+    "goldenretriever": 1,
+    "beagle": 1,
+    "poodle": 1,
+    "rottweiler": 1,
+    "chihuahua": 1,
+    "frenchbulldog": 1,
+    "bulldog": 1,
+    "pug": 1,
+    "bordercollie": 1,
+    "doberman": 1,
+    "shibainu": 1,
+    "samoyed": 1,
+    "alaskanmalamute": 1,
+    "fox": 2,
+    "foxes": 2,
+    "redfox": 2,
+    "vulpesvulpes": 2
+  },
+  "class_names": {
+    "0": "Wolf",
+    "1": "Dog",
+    "2": "Fox"
+  },
+  "phash_threshold": 6,
+  "max_per_group": 2,
+  "max_side": 1600,
+  "evaluation_approved_sources": [
+    "D12",
+    "D2",
+    "D3",
+    "D5",
+    "D7",
+    "D9"
+  ],
+  "minimum_groups": {
+    "train": 500,
+    "val": 100,
+    "test": 150
+  },
+  "minimum_negatives": {
+    "val": 0,
+    "test": 0
+  },
+  "review_confirmed": true,
+  "approved_negatives": [],
+  "excluded_uids": [],
+  "excluded_groups": [],
+  "limitations": [
+    "Heuristic duplicate grouping; camera and source provenance incomplete",
+    "Species and annotation completeness not exhaustively reviewed",
+    "No standalone negative images: background false-positive rate not measured",
+    "Prototype only; outdoor validation required"
+  ],
+  "review_mode": "stratified_sample",
+  "reviewed_image_count": 150,
+  "exhaustive_holdout_review": false,
+  "background_validation": false,
+  "intended_use": "Controlled demonstration"
+}

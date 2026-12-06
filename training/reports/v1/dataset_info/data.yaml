@@ -1,0 +1,9 @@
+path: /content/where-wolf-training/dataset
+train: images/train
+val: images/val
+test: images/test
+nc: 3
+names:
+  0: Wolf
+  1: Dog
+  2: Fox

@@ -1,0 +1,4 @@
+split,images,labels,wolf_boxes,dog_boxes,fox_boxes
+train,2079,2079,3293,892,2
+val,183,183,3,196,1
+test,183,183,3,191,1

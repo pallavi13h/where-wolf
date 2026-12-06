@@ -1,0 +1,15 @@
+{
+  "model": "YOLO26n",
+  "task": "detect",
+  "imgsz": [
+    320,
+    320
+  ],
+  "stride": 32,
+  "names": [
+    "Wolf",
+    "Dog",
+    "Fox"
+  ],
+  "end2end": false
+}

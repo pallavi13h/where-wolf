@@ -1,0 +1,24 @@
+{
+  "pytorch": {
+    "metrics/precision(B)": 0.7954128155779855,
+    "metrics/recall(B)": 0.6902831668136032,
+    "metrics/mAP50(B)": 0.7457813057445448,
+    "metrics/mAP50-95(B)": 0.5476058443432134,
+    "fitness": 0.5476058443432134
+  },
+  "ncnn": {
+    "metrics/precision(B)": 0.7954130283734422,
+    "metrics/recall(B)": 0.6902831677296648,
+    "metrics/mAP50(B)": 0.7457813057445448,
+    "metrics/mAP50-95(B)": 0.5476058443432134,
+    "fitness": 0.5476058443432134
+  },
+  "agreement": {
+    "matched": 670,
+    "unmatched_pytorch": 0,
+    "unmatched_ncnn": 0,
+    "mean_matched_iou": 0.9999993761083973,
+    "mean_abs_confidence_delta": 4.398733822267447e-07
+  },
+  "confidence": 0.25
+}

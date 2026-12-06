@@ -1,0 +1,4 @@
+class_name,threshold,tp,fp,fn,precision,recall,false_wolf_images,nonwolf_images,dog_as_wolf,fox_as_wolf
+Wolf,0.4,3,4,0,0.42857142857142855,1.0,4,180,3,1
+Dog,0.4,169,3,22,0.9825581395348837,0.8848167539267016,4,180,3,1
+Fox,0.4,0,0,1,0.0,0.0,4,180,3,1

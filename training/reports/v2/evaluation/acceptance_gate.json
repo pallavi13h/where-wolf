@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "validation_wolf_precision_recall": false,
+    "test_wolf_precision": false,
+    "test_wolf_recall": false,
+    "test_dog_fox_precision_recall": false,
+    "dog_false_wolf": true,
+    "fox_false_wolf": true,
+    "backend_agreement": true
+  },
+  "category_rates": {
+    "Dog": {
+      "images": 200,
+      "false_wolf_images": 4,
+      "rate": 0.02
+    },
+    "Fox": {
+      "images": 200,
+      "false_wolf_images": 3,
+      "rate": 0.015
+    },
+    "Background": {
+      "images": 0,
+      "false_wolf_images": 0,
+      "rate": null
+    }
+  },
+  "demo_pass": false,
+  "background_check": "not_tested",
+  "offline_pass": false,
+  "deployment_approved": false,
+  "reason": "Demo gate only; independent background and residential video validation still required"
+}

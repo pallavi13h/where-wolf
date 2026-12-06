@@ -1,0 +1,4 @@
+split,images,negative_images,Wolf,Dog,Fox
+train,3808,0,2801,1304,1415
+val,436,0,267,159,166
+test,550,0,315,217,220
