@@ -6,7 +6,7 @@ use crate::preprocessing::PreprocessedImage;
 
 use crate::config::{CONFIDENCE_THRESHOLD, IOU_THRESHOLD};
 
-const NUM_CLASSES: usize = 80;
+const NUM_CLASSES: usize = 3;
 const MAX_DETECTIONS: usize = 300;
 
 // Bounding box representation

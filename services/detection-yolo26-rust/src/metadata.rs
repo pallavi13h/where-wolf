@@ -46,9 +46,9 @@ impl ModelMetadata {
 
         // Validate number of classes
 
-        if metadata.names.len() != 80 {
+        if metadata.names.len() != 3 {
             return Err(format!(
-                "Expected 80 classes, found {}",
+                "Expected 3 classes, found {}",
                 metadata.names.len()
             ));
         }

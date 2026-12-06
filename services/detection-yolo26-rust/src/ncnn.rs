@@ -194,7 +194,7 @@ impl NcnnModel {
         };
 
         // Validate expected NCNN output
-        if dims != 2 || width != 2100 || height != 84 || elemsize != 4 || elempack != 1 {
+        if dims != 2 || width != 2100 || height != 7 || elemsize != 4 || elempack != 1 {
             return Err(format!(
                 "Unexpected output: dims={}, w={}, h={}, \
                  elemsize={}, elempack={}",
