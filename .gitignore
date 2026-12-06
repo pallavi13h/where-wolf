@@ -50,3 +50,50 @@ services/detection-native/models/
 services/detection-native/test.jpg
 services/detection-native/letterboxed.jpg
 services/detection-native/e2_prediction.jpg
+# ==========================================
+# Rust build artifacts
+# ==========================================
+target/
+*.rs.bk
+
+# Additional ML model artifacts
+*.pth
+*.ncnn.bin
+*.ncnn.param
+*.safetensors
+*.engine
+
+# E3 local model artifacts
+services/detection-rust/models/
+
+# E4 local model artifacts
+services/detection-yolo26-native/models/
+
+# E5/E6 local model artifacts
+services/detection-yolo26-rust/models/
+
+# Dataset and model archives
+*.zip
+*.tgz
+
+# Dataset engineering outputs
+training/dataset-pipeline/raw/
+training/dataset-pipeline/processed/
+training/dataset-pipeline/releases/
+checkpoints/
+
+# Additional Python artifacts
+*.pyo
+.ruff_cache/
+
+# Secrets and credentials
+.env.*
+!.env.example
+secrets/
+credentials.json
+*.pem
+*.key
+
+# Temporary deployment files
+docker-images/
+*.log
