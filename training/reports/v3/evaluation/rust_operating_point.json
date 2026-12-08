@@ -1,0 +1,56 @@
+{
+  "selected_threshold": 0.25,
+  "wolf_confusion_selected": {
+    "Wolf": 186,
+    "No overlapping detection": 34,
+    "Dog": 5,
+    "Fox": 1
+  },
+  "wolf_confusion_rust_040": {
+    "Wolf": 179,
+    "No overlapping detection": 41,
+    "Dog": 5,
+    "Fox": 1
+  },
+  "rust_040_metrics": [
+    {
+      "class_name": "Wolf",
+      "threshold": 0.4,
+      "tp": 180,
+      "fp": 30,
+      "fn": 46,
+      "precision": 0.8571428571428571,
+      "recall": 0.7964601769911505,
+      "false_wolf_images": 13,
+      "nonwolf_images": 300,
+      "dog_as_wolf": 4,
+      "fox_as_wolf": 9
+    },
+    {
+      "class_name": "Dog",
+      "threshold": 0.4,
+      "tp": 157,
+      "fp": 18,
+      "fn": 17,
+      "precision": 0.8971428571428571,
+      "recall": 0.9022988505747126,
+      "false_wolf_images": 13,
+      "nonwolf_images": 300,
+      "dog_as_wolf": 4,
+      "fox_as_wolf": 9
+    },
+    {
+      "class_name": "Fox",
+      "threshold": 0.4,
+      "tp": 151,
+      "fp": 9,
+      "fn": 23,
+      "precision": 0.94375,
+      "recall": 0.867816091954023,
+      "false_wolf_images": 13,
+      "nonwolf_images": 300,
+      "dog_as_wolf": 4,
+      "fox_as_wolf": 9
+    }
+  ]
+}

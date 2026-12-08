@@ -1,0 +1,19 @@
+names:
+- bear
+- cheetah
+- deer
+- elephant
+- pig
+- tiger
+- wildbeast
+- wolf
+nc: 8
+roboflow:
+  license: CC BY 4.0
+  project: animal_detection-gmigs
+  url: https://universe.roboflow.com/artificial-intelligence/animal_detection-gmigs/dataset/2
+  version: 2
+  workspace: artificial-intelligence
+test: ../test/images
+train: ../train/images
+val: ../valid/images

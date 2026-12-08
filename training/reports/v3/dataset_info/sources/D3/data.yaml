@@ -1,0 +1,17 @@
+names:
+- cheetah
+- fox
+- hyena
+- lion
+- tiger
+- wolf
+nc: 6
+roboflow:
+  license: CC BY 4.0
+  project: wild-animal-detection-syht9
+  url: https://universe.roboflow.com/yolo-class-for-hackathon/wild-animal-detection-syht9/dataset/7
+  version: 7
+  workspace: yolo-class-for-hackathon
+test: ../test/images
+train: ../train/images
+val: ../valid/images

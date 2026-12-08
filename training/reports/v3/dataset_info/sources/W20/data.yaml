@@ -1,0 +1,12 @@
+names:
+- wolves
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolves-xq9hi
+  url: https://universe.roboflow.com/abaca-e9pay/wolves-xq9hi/dataset/1
+  version: 1
+  workspace: abaca-e9pay
+test: ../test/images
+train: ../train/images
+val: ../valid/images

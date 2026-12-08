@@ -1,0 +1,15 @@
+{
+  "aggregate": {
+    "metrics/precision(B)": 0.9058228758104437,
+    "metrics/recall(B)": 0.8522601154779639,
+    "metrics/mAP50(B)": 0.9091257220825781,
+    "metrics/mAP50-95(B)": 0.6297418958317391,
+    "fitness": 0.6297418958317391
+  },
+  "per_class_ap50_95": {
+    "Wolf": 0.6011006028475163,
+    "Dog": 0.6805932588742681,
+    "Fox": 0.6075318257734335
+  },
+  "operating_confidence": 0.25
+}

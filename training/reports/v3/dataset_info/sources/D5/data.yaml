@@ -1,0 +1,15 @@
+names:
+- '0'
+- German Shepherd
+- Husky
+- Labrador
+nc: 4
+roboflow:
+  license: CC BY 4.0
+  project: actual-dog-breed-detection
+  url: https://universe.roboflow.com/dogbreeddetection/actual-dog-breed-detection/dataset/3
+  version: 3
+  workspace: dogbreeddetection
+test: ../test/images
+train: ../train/images
+val: ../valid/images

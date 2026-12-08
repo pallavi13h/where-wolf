@@ -1,0 +1,18 @@
+names:
+- bear
+- deer
+- fox
+- hare
+- moose
+- person
+- wolf
+nc: 7
+roboflow:
+  license: CC BY 4.0
+  project: wild-forest-animals-and-person
+  url: https://universe.roboflow.com/forestanimals/wild-forest-animals-and-person/dataset/1
+  version: 1
+  workspace: forestanimals
+test: ../test/images
+train: ../train/images
+val: ../valid/images

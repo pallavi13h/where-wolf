@@ -1,0 +1,14 @@
+names:
+- firefox
+- fox
+- redfox
+nc: 3
+roboflow:
+  license: CC BY 4.0
+  project: fox-aifjp
+  url: https://universe.roboflow.com/animal-fdy4a/fox-aifjp/dataset/1
+  version: 1
+  workspace: animal-fdy4a
+test: ../test/images
+train: ../train/images
+val: ../valid/images

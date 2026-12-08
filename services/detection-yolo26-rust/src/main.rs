@@ -22,7 +22,7 @@ use api::{AppState, create_router};
 #[tokio::main(worker_threads = 2)]
 async fn main() -> Result<(), String> {
     println!("==========================");
-    println!("Where-Wolf E5");
+    println!("Where-Wolf V3");
     println!("Rust NCNN Detection API");
     println!("==========================");
 

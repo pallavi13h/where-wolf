@@ -97,3 +97,9 @@ credentials.json
 # Temporary deployment files
 docker-images/
 *.log
+
+# Local inference testing files
+/test.jpg
+/test.jpeg
+/e6_prediction.json
+/v3_prediction.json

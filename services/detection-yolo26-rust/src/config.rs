@@ -3,7 +3,7 @@ use std::path::PathBuf;
 
 pub const SERVICE_NAME: &str = "where-wolf-detection";
 
-pub const SERVICE_VERSION: &str = "0.6.0";
+pub const SERVICE_VERSION: &str = "0.7.0";
 
 pub const MODEL_NAME: &str = "YOLO26n";
 
@@ -13,7 +13,7 @@ pub const DEVICE: &str = "cpu";
 
 pub const IMAGE_SIZE: u32 = 320;
 
-pub const CONFIDENCE_THRESHOLD: f32 = 0.40;
+pub const CONFIDENCE_THRESHOLD: f32 = 0.25;
 
 pub const IOU_THRESHOLD: f32 = 0.45;
 

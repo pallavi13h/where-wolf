@@ -1,0 +1,12 @@
+names:
+- Wolf
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolf-0zkji
+  url: https://universe.roboflow.com/school-2a6x9/wolf-0zkji/dataset/1
+  version: 1
+  workspace: school-2a6x9
+test: ../test/images
+train: ../train/images
+val: ../valid/images

@@ -1,0 +1,14 @@
+names:
+- Germanshepherd
+- husky
+- labrador
+nc: 3
+roboflow:
+  license: CC BY 4.0
+  project: dog-detection-a5b00
+  url: https://universe.roboflow.com/kit315-xelnm/dog-detection-a5b00/dataset/1
+  version: 1
+  workspace: kit315-xelnm
+test: ../test/images
+train: ../train/images
+val: ../valid/images

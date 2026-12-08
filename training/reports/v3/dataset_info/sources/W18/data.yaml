@@ -1,0 +1,15 @@
+names:
+- Green-Sea-Turtle
+- Snow-Leopard
+- Wolf
+- markhor
+nc: 4
+roboflow:
+  license: CC BY 4.0
+  project: wild-life-detection
+  url: https://universe.roboflow.com/wild-life-identification/wild-life-detection/dataset/1
+  version: 1
+  workspace: wild-life-identification
+test: ../test/images
+train: ../train/images
+val: ../valid/images

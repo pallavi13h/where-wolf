@@ -1,0 +1,12 @@
+names:
+- wolf
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolf-vvscs
+  url: https://universe.roboflow.com/wildlife-uyqlg/wolf-vvscs/dataset/1
+  version: 1
+  workspace: wildlife-uyqlg
+test: ../test/images
+train: ../train/images
+val: ../valid/images

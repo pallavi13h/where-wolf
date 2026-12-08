@@ -1,0 +1,12 @@
+names:
+- marmot
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolf-uy5ob
+  url: https://universe.roboflow.com/liangzai-4t9uo/wolf-uy5ob/dataset/1
+  version: 1
+  workspace: liangzai-4t9uo
+test: ../test/images
+train: ../train/images
+val: ../valid/images

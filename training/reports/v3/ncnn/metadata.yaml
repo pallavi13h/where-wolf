@@ -1,0 +1,21 @@
+description: Ultralytics YOLO26n model trained on /content/where-wolf-v3/dataset/data.yaml
+author: Ultralytics
+date: "2026-12-07T20:21:26.697413+00:00"
+version: "8.4.224"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 320
+- 320
+names:
+  0: Wolf
+  1: Dog
+  2: Fox
+args:
+  quantize: 32
+channels: 3
+end2end: false

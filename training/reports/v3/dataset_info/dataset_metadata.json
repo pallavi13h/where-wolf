@@ -1,0 +1,183 @@
+{
+  "version": "V3",
+  "sources": {
+    "D1": [
+      "systembiolab",
+      "wolf_test",
+      1,
+      1302
+    ],
+    "D2": [
+      "artificial-intelligence",
+      "animal_detection-gmigs",
+      2,
+      79
+    ],
+    "D3": [
+      "yolo-class-for-hackathon",
+      "wild-animal-detection-syht9",
+      7,
+      1673
+    ],
+    "D4": [
+      "raicom",
+      "wolf-2wlld",
+      1,
+      300
+    ],
+    "D5": [
+      "dogbreeddetection",
+      "actual-dog-breed-detection",
+      3,
+      1200
+    ],
+    "D6": [
+      "wolferkennung",
+      "wolf-detection-khurt",
+      3,
+      1130
+    ],
+    "D7": [
+      "pavan-g",
+      "wolf-2gw3j",
+      1,
+      774
+    ],
+    "D9": [
+      "project-d4kos",
+      "animal_redfox",
+      1,
+      235
+    ],
+    "D12": [
+      "animal-fdy4a",
+      "fox-aifjp",
+      1,
+      1298
+    ],
+    "D14": [
+      "kit315-xelnm",
+      "dog-detection-a5b00",
+      1,
+      894
+    ],
+    "D15": [
+      "huynhs-workspace-j9wwf",
+      "dog_dataset-pj70g",
+      1,
+      6102
+    ],
+    "W17": [
+      "school-2a6x9",
+      "wolf-0zkji",
+      1,
+      200
+    ],
+    "W18": [
+      "codecortex",
+      "wild-life-detection",
+      1,
+      5767
+    ],
+    "W19": [
+      "forestanimals",
+      "wild-forest-animals-and-person",
+      1,
+      2653
+    ],
+    "W20": [
+      "abaca-e9pay",
+      "wolves-xq9hi",
+      1,
+      81
+    ],
+    "W21": [
+      "wildlife-uyqlg",
+      "wolf-vvscs",
+      1,
+      1000
+    ],
+    "W22": [
+      "liangzai-4t9uo",
+      "wolf-uy5ob",
+      1,
+      206
+    ]
+  },
+  "aliases": {
+    "wolf": 0,
+    "wolves": 0,
+    "wolve": 0,
+    "graywolf": 0,
+    "greywolf": 0,
+    "canislupus": 0,
+    "europeanwolf": 0,
+    "dog": 1,
+    "dogs": 1,
+    "germanshepherd": 1,
+    "germanshepherddog": 1,
+    "husky": 1,
+    "siberianhusky": 1,
+    "labrador": 1,
+    "labradorretriever": 1,
+    "goldenretriever": 1,
+    "beagle": 1,
+    "poodle": 1,
+    "rottweiler": 1,
+    "chihuahua": 1,
+    "frenchbulldog": 1,
+    "bulldog": 1,
+    "pug": 1,
+    "bordercollie": 1,
+    "doberman": 1,
+    "shibainu": 1,
+    "samoyed": 1,
+    "alaskanmalamute": 1,
+    "fox": 2,
+    "foxes": 2,
+    "redfox": 2,
+    "vulpesvulpes": 2
+  },
+  "seed": 42,
+  "train_targets": {
+    "0": 2600,
+    "1": 850,
+    "2": 750
+  },
+  "train_min": {
+    "0": 1500,
+    "1": 500,
+    "2": 350
+  },
+  "holdout": {
+    "val": 100,
+    "test": 150
+  },
+  "eval_approved": [
+    "D12",
+    "D14",
+    "D15",
+    "D2",
+    "D3",
+    "D5",
+    "D6",
+    "D7",
+    "D9",
+    "W17",
+    "W18",
+    "W20",
+    "W21"
+  ],
+  "excluded_sources": [
+    "W22"
+  ],
+  "excluded_groups": [],
+  "review_confirmed": true,
+  "review_scope": "sampled only",
+  "background_evaluation": "not_tested",
+  "limitations": [
+    "Duplicate grouping is heuristic",
+    "No independent field test",
+    "Positive-only dataset; background false alarms untested"
+  ]
+}

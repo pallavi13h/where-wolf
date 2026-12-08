@@ -1,0 +1,14 @@
+names:
+- dog
+- other
+- wolve
+nc: 3
+roboflow:
+  license: CC BY 4.0
+  project: wolve-detection
+  url: https://universe.roboflow.com/wolferkennung/wolve-detection/dataset/3
+  version: 3
+  workspace: wolferkennung
+test: ../test/images
+train: ../train/images
+val: ../valid/images

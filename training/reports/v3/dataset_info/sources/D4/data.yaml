@@ -1,0 +1,12 @@
+names:
+- wolf
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolf-2wlld
+  url: https://universe.roboflow.com/raicom/wolf-2wlld/dataset/1
+  version: 1
+  workspace: raicom
+test: ../test/images
+train: ../train/images
+val: ../valid/images

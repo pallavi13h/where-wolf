@@ -1,0 +1,4 @@
+split,images,Wolf,Dog,Fox
+train,3849,2600,850,399
+val,300,100,100,100
+test,450,150,150,150

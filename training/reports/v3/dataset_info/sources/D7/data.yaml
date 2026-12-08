@@ -1,0 +1,12 @@
+names:
+- wolf
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: wolf-2gw3j
+  url: https://universe.roboflow.com/pavan-g/wolf-2gw3j/dataset/1
+  version: 1
+  workspace: pavan-g
+test: ../test/images
+train: ../train/images
+val: ../valid/images

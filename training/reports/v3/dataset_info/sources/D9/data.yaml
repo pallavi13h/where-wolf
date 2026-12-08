@@ -1,0 +1,12 @@
+names:
+- redfox
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: animal_redfox
+  url: https://universe.roboflow.com/project-d4kos/animal_redfox/dataset/1
+  version: 1
+  workspace: project-d4kos
+test: ../test/images
+train: ../train/images
+val: ../valid/images

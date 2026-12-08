@@ -1,0 +1,24 @@
+names:
+- Beagle
+- Corgi
+- Dachshund
+- German Shepherd
+- Golden Retriever
+- Poodle
+- Rottweiler
+- Samoyed
+- Siberian Husky
+- chihuahua
+- chow
+- pug
+- standard_poodle
+nc: 13
+roboflow:
+  license: CC BY 4.0
+  project: dog_dataset-pj70g
+  url: https://universe.roboflow.com/huynhs-workspace-j9wwf/dog_dataset-pj70g/dataset/1
+  version: 1
+  workspace: huynhs-workspace-j9wwf
+test: ../test/images
+train: ../train/images
+val: ../valid/images
