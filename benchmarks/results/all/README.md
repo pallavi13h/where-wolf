@@ -2,74 +2,86 @@
 
 ## 1. Research Objective
 
-Where-Wolf is an edge-based wildlife detection system designed to identify wolves in outdoor residential environments.
+Where-Wolf investigates resource-efficient object detection
+architectures for wildlife monitoring on edge hardware.
 
-The objective of this experimental work is to evaluate lightweight object detection deployment architectures on a Raspberry Pi 4 and select an implementation that provides sufficient computational headroom for camera processing, observability and acoustic notification services.
+The experimental work evaluates framework overhead, programming
+language, model architecture and specialized model deployment
+on the Raspberry Pi 4.
 
 ## 2. Research Questions
 
-- How does removing the high-level Ultralytics inference framework affect deployment footprint and resource consumption?
-- How does a Rust-based native NCNN implementation compare with a Python-based implementation?
-- How do YOLO11n and YOLO26n compare under similar edge inference workloads?
-- Which complete deployment architecture provides the best overall balance of latency, resource utilization and operational stability?
+- How does removing high-level inference frameworks affect
+  deployment footprint and resource consumption?
+- How does native Rust NCNN compare with Python NCNN?
+- How do YOLO11n and YOLO26n compare under similar workloads?
+- How does a specialized wildlife detector compare with the
+  COCO128-based YOLO26n reference implementation?
 
 ## 3. Experimental Architectures
 
-| Experiment | Model | Language | Backend |
-|---|---|---|---|
-| E1 | YOLO11n | Python | Ultralytics NCNN |
-| E2 | YOLO11n | Python | Native NCNN |
-| E3 | YOLO11n | Rust | Native NCNN |
-| E4 | YOLO26n | Python | Native NCNN |
-| E5 | YOLO26n | Rust | Native NCNN |
+| Experiment | Model | Language | Backend | Dataset |
+|---|---|---|---|---|
+| E1 | YOLO11n | Python | Ultralytics NCNN | COCO128 |
+| E2 | YOLO11n | Python | Native NCNN | COCO128 |
+| E3 | YOLO11n | Rust | Native NCNN | COCO128 |
+| E4 | YOLO26n | Python | Native NCNN | COCO128 |
+| E5 | YOLO26n | Rust | Native NCNN | COCO128 |
+| E6 | YOLO26n V2 | Rust | Native NCNN | Custom V2 |
+| E7 | YOLO26n V3 | Rust | Native NCNN | Custom V3 |
+
+E6 was an intermediate model development experiment.
+It is excluded from numerical comparisons because no finalized
+hardware benchmark was retained.
 
 ## 4. Hardware and Methodology
 
-All five architectures were benchmarked on a Raspberry Pi 4 Model B with 8 GB RAM using ARM64 Docker containers.
+- Raspberry Pi 4 Model B with 8 GB RAM.
+- ARM64 Docker containers.
+- 600-second target duration per experiment.
+- Target inference frequency of two requests per second.
+- Resource monitoring every five seconds.
+- Camera resolution of 800 x 600.
+- Model input resolution of 320 x 320.
 
-Each experiment consisted of a 600-second live camera workload with a target inference frequency of two requests per second. Five warm-up requests preceded the measured workload, and hardware resource measurements were collected every five seconds.
-
-The camera captured 800 × 600 images, while the detection models used a 320 × 320 input resolution.
-
-Both model families were trained on COCO128 for 20 epochs for the purpose of architectural evaluation.
-
-All five experiments completed successfully.
+The original E1-E5 evaluation used models trained on COCO128
+for 20 epochs. E7 uses the specialized Where-Wolf V3 model.
 
 | Aggregate measurement | Result |
 |---|---:|
-| Completed experiments | 5 |
-| Total measured duration | Approximately 50 minutes |
-| Successful inference requests | 6,000 |
+| Completed benchmark experiments | 6 |
+| Total measured duration (minutes) | 60.00 |
+| Successful inference requests | 7,200 |
 | Failed requests | 0 |
 | Missed requests | 0 |
-| Resource samples | 600 |
-| Target FPS per experiment | 2 |
-| Recorded throttling flags | None |
+| Resource samples | 720 |
 
 ## 5. Consolidated Results
 
-| Metric | E1 | E2 | E3 | E4 | E5 |
-|---|---:|---:|---:|---:|---:|
-| Docker disk usage (MB) | 2400 | 848 | 210 | 846 | 209 |
-| Docker content size (MB) | 549 | 217 | 55.4 | 216 | 54.6 |
-| Host CPU (%) | 27.688 | 27.402 | 25.980 | 26.571 | 24.334 |
-| Container CPU (%) | 96.170 | 94.460 | 89.451 | 91.254 | 83.914 |
-| Normalized container CPU (%) | 24.043 | 23.615 | 22.363 | 22.813 | 20.979 |
-| Host RAM (MiB) | 881.433 | 667.210 | 622.539 | 674.989 | 633.364 |
-| Container working-set RAM (MiB) | 318.260 | 172.245 | 54.376 | 113.151 | 58.718 |
-| CPU utilization standard deviation | 16.228 | 14.869 | 2.205 | 16.863 | 2.253 |
-| Average temperature (°C) | 53.848 | 53.142 | 53.207 | 52.927 | 53.605 |
-| Temperature increase (°C) | 9.25 | 8.28 | 7.79 | 10.23 | 7.30 |
-| Average inference latency (ms) | 130.577 | 129.708 | 120.524 | 126.200 | 112.758 |
-| Average service latency (ms) | 145.452 | 140.690 | 151.760 | 138.301 | 144.539 |
-| Average HTTP latency (ms) | 153.462 | 149.014 | 154.779 | 147.246 | 147.622 |
-| Average camera latency (ms) | 170.080 | 165.559 | 171.646 | 164.332 | 164.717 |
-| P99 camera latency (ms) | 468.900 | 458.872 | 242.107 | 505.384 | 236.847 |
-| Maximum camera latency (ms) | 478.968 | 508.831 | 337.403 | 568.297 | 311.875 |
+| Metric | E1 | E2 | E3 | E4 | E5 | E7 |
+|---|---:|---:|---:|---:|---:|---:|
+| Docker disk usage (MB) | 2400.000 | 848.000 | 210.000 | 846.000 | 209.000 | 209.000 |
+| Docker content size (MB) | 549.000 | 217.000 | 55.400 | 216.000 | 54.600 | 54.600 |
+| Host CPU (%) | 27.688 | 27.402 | 25.980 | 26.571 | 24.334 | 23.571 |
+| Container CPU (%) | 96.170 | 94.460 | 89.451 | 91.254 | 83.914 | 80.624 |
+| Normalized container CPU (%) | 24.043 | 23.615 | 22.363 | 22.813 | 20.979 | 20.156 |
+| Host RAM (MiB) | 881.433 | 667.210 | 622.539 | 674.989 | 633.364 | 623.299 |
+| Container working-set RAM (MiB) | 318.260 | 172.245 | 54.376 | 113.151 | 58.718 | 46.911 |
+| CPU variability (percentage points) | 16.228 | 14.869 | 2.205 | 16.863 | 2.253 | 2.413 |
+| Average temperature (C) | 53.848 | 53.142 | 53.207 | 52.927 | 53.605 | 53.540 |
+| Temperature increase (C) | 9.250 | 8.280 | 7.790 | 10.230 | 7.300 | 5.840 |
+| Inference latency (ms) | 130.577 | 129.708 | 120.524 | 126.200 | 112.758 | 108.147 |
+| Service latency (ms) | 145.452 | 140.690 | 151.760 | 138.301 | 144.539 | 137.437 |
+| HTTP latency (ms) | 153.462 | 149.014 | 154.779 | 147.246 | 147.622 | 140.509 |
+| Camera latency (ms) | 170.080 | 165.559 | 171.646 | 164.332 | 164.717 | 156.887 |
+| P99 camera latency (ms) | 468.900 | 458.872 | 242.107 | 505.384 | 236.847 | 223.750 |
+| Maximum camera latency (ms) | 478.968 | 508.831 | 337.403 | 568.297 | 311.875 | 323.973 |
 
-Unless otherwise specified, resource and latency measurements represent arithmetic means.
+Unless otherwise specified, resource and latency measurements
+represent arithmetic means.
 
-Container CPU percentages follow the per-core convention, while normalized container CPU percentages express usage relative to the aggregate four-core capacity. Memory measurements represent sampled working-set consumption. Docker disk footprint measurements are based on rounded Docker-reported values.
+Container CPU follows the per-core convention, while normalized
+CPU expresses usage relative to aggregate four-core capacity.
 
 ## 6. Comparative Visualizations
 
@@ -81,25 +93,25 @@ Container CPU percentages follow the per-core convention, while normalized conta
 
 ### Memory Utilization
 
-![Average Container RAM](graphs/average_container_ram.png)
+![Average Container Ram](graphs/average_container_ram.png)
 
-![Container RAM Over Time](graphs/container_ram_over_time.png)
+![Container Ram Over Time](graphs/container_ram_over_time.png)
 
-![Host RAM Over Time](graphs/host_ram_over_time.png)
+![Host Ram Over Time](graphs/host_ram_over_time.png)
 
 ### CPU Utilization and Stability
 
-![Average Host CPU](graphs/average_host_cpu.png)
+![Average Host Cpu](graphs/average_host_cpu.png)
 
-![Host CPU Over Time](graphs/host_cpu_over_time.png)
+![Host Cpu Over Time](graphs/host_cpu_over_time.png)
 
-![Container CPU Over Time](graphs/container_cpu_over_time.png)
+![Container Cpu Over Time](graphs/container_cpu_over_time.png)
 
-![CPU Variability](graphs/cpu_variability.png)
+![Cpu Variability](graphs/cpu_variability.png)
 
 ### Thermal Performance
 
-![CPU Temperature](graphs/temperature_over_time.png)
+![Temperature Over Time](graphs/temperature_over_time.png)
 
 ![Temperature Increase](graphs/temperature_increase.png)
 
@@ -113,41 +125,95 @@ Container CPU percentages follow the per-core convention, while normalized conta
 
 ![Camera Latency Distribution](graphs/camera_latency_distribution.png)
 
+
 ## 7. Research Findings
 
 ### E1 vs E2: Framework Dependency Reduction
 
-Replacing the high-level Ultralytics inference service with direct Python NCNN inference significantly reduced deployment footprint and container memory consumption while maintaining the target inference frequency.
+Replacing Ultralytics with direct Python NCNN reduced
+deployment footprint and container memory consumption.
 
 ### E2 vs E3: Native Rust Implementation
 
-The Rust-based implementation demonstrated substantial reductions in memory consumption and deployment footprint. It also provided improved latency predictability and reduced CPU utilization variability.
+The Rust implementation reduced deployment overhead and
+demonstrated improved latency predictability.
 
-### E2 vs E4: Model Architecture Comparison
+### E2 vs E4: Model Architecture
 
-Within the Python NCNN implementation, YOLO26n achieved lower observed container memory consumption and slightly lower average inference latency.
+The comparison evaluates YOLO11n and YOLO26n within
+the Python NCNN implementation.
 
-However, its P99 camera pipeline latency was higher than that of YOLO11n.
+### E4 vs E5: YOLO26n Runtime Optimization
 
-### E4 vs E5: YOLO26n Service Architecture
+Rust-based YOLO26n demonstrated lower observed CPU and
+memory consumption and improved tail latency.
 
-The Rust-based YOLO26n implementation demonstrated lower CPU utilization, smaller memory consumption and substantially improved tail latency relative to the Python implementation.
+### E3 vs E5: Original Architecture Selection
 
-### E3 vs E5: Final Candidate Selection
+E5 was selected as the preferred general-purpose architecture
+based on its balance of resource consumption and latency.
 
-E3 achieved the lowest container and host memory consumption.
+### E5 vs E7: Specialized Wildlife Detection
 
-E5 achieved lower average CPU utilization, reported inference latency, camera pipeline latency and P99 camera pipeline latency, at the cost of approximately 4.34 MiB of additional container working-set memory.
+E7 preserves the Rust NCNN inference architecture while
+replacing the reference model with a specialized detector
+for Wolf, Dog and Fox.
 
-Given the available Raspberry Pi memory and the planned integration of additional services, this trade-off favors E5.
+| Metric | E5 | E7 | Reduction (%) |
+|---|---:|---:|---:|
+| Docker disk usage (MB) | 209.000 | 209.000 | 0.00 |
+| Docker content size (MB) | 54.600 | 54.600 | 0.00 |
+| Host CPU (%) | 24.334 | 23.571 | 3.14 |
+| Container CPU (%) | 83.914 | 80.624 | 3.92 |
+| Normalized container CPU (%) | 20.979 | 20.156 | 3.92 |
+| Host RAM (MiB) | 633.364 | 623.299 | 1.59 |
+| Container working-set RAM (MiB) | 58.718 | 46.911 | 20.11 |
+| CPU variability (percentage points) | 2.253 | 2.413 | -7.10 |
+| Average temperature (C) | 53.605 | 53.540 | 0.12 |
+| Temperature increase (C) | 7.300 | 5.840 | 20.00 |
+| Inference latency (ms) | 112.758 | 108.147 | 4.09 |
+| Service latency (ms) | 144.539 | 137.437 | 4.91 |
+| HTTP latency (ms) | 147.622 | 140.509 | 4.82 |
+| Camera latency (ms) | 164.717 | 156.887 | 4.75 |
+| P99 camera latency (ms) | 236.847 | 223.750 | 5.53 |
+| Maximum camera latency (ms) | 311.875 | 323.973 | -3.88 |
 
-## 8. Selected Deployment Architecture
+The output tensor decreases from 84 x 2100 to 7 x 2100 FP32
+values, representing a theoretical 91.67 percent reduction
+in raw output tensor size.
 
-**E5 — YOLO26n + Rust + Native NCNN**
+This does not imply an equivalent reduction in overall
+inference memory or latency.
 
-| Component | Selected Technology |
+## 8. Improvement Over Original Baseline
+
+| Metric | E1 | E7 | Reduction (%) |
+|---|---:|---:|---:|
+| Docker disk usage (MB) | 2400.000 | 209.000 | 91.29 |
+| Docker content size (MB) | 549.000 | 54.600 | 90.05 |
+| Host CPU (%) | 27.688 | 23.571 | 14.87 |
+| Container CPU (%) | 96.170 | 80.624 | 16.17 |
+| Normalized container CPU (%) | 24.043 | 20.156 | 16.17 |
+| Host RAM (MiB) | 881.433 | 623.299 | 29.29 |
+| Container working-set RAM (MiB) | 318.260 | 46.911 | 85.26 |
+| CPU variability (percentage points) | 16.228 | 2.413 | 85.13 |
+| Average temperature (C) | 53.848 | 53.540 | 0.57 |
+| Temperature increase (C) | 9.250 | 5.840 | 36.86 |
+| Inference latency (ms) | 130.577 | 108.147 | 17.18 |
+| Service latency (ms) | 145.452 | 137.437 | 5.51 |
+| HTTP latency (ms) | 153.462 | 140.509 | 8.44 |
+| Camera latency (ms) | 170.080 | 156.887 | 7.76 |
+| P99 camera latency (ms) | 468.900 | 223.750 | 52.28 |
+| Maximum camera latency (ms) | 478.968 | 323.973 | 32.36 |
+
+## 9. Selected Deployment Configuration
+
+E7 is selected for the controlled Where-Wolf demonstration.
+
+| Component | Technology |
 |---|---|
-| Object detection | YOLO26n |
+| Object detection | YOLO26n V3 |
+| Classes | Wolf, Dog, Fox |
 | Inference engine | Native NCNN |
 | Programming language | Rust |
 | Native interface | C API / FFI |
@@ -155,73 +221,66 @@ Given the available Raspberry Pi memory and the planned integration of additiona
 | Async runtime | Tokio |
 | Deployment | ARM64 Docker |
 | Hardware | Raspberry Pi 4 |
+| Confidence threshold | 0.25 |
+| NMS IoU | 0.45 |
 
-Compared with the original E1 baseline, E5 demonstrated approximately:
 
-- 91.29% lower Docker disk footprint.
-- 81.55% lower container working-set memory.
-- 12.74% lower average container CPU utilization.
-- 13.65% lower reported inference latency.
-- 49.49% lower P99 camera pipeline latency.
+## Threats to Validity
 
-The selection prioritizes computational headroom and latency predictability rather than minimizing a single metric.
+- Only one completed benchmark per configuration was evaluated.
+- Starting temperatures and live camera inputs varied between runs.
+- E5 used a confidence threshold of 0.40, whereas E7 used 0.25.
+- E7 changes model weights, training dataset and class count together.
+- Observed differences cannot be attributed exclusively to dataset
+  specialization.
+- E7 recorded historical throttling flags of 0x50000, indicating
+  previous undervoltage and throttling events. Active throttling
+  was not indicated at the recorded samples.
+- The Raspberry Pi clock was incorrect during the E7 experiment.
+  Relative elapsed-time measurements are used for analysis.
+- Docker footprint values are rounded measurements reported by
+  Docker Desktop for the deployment images.
+- CPU utilization and temperature are not direct measurements
+  of electrical power or energy consumption.
+- A fixed two-FPS workload does not establish maximum throughput.
+- Successful inference requests do not establish model accuracy.
+- V3 is a controlled demonstration model that has not satisfied
+  all original production accuracy acceptance criteria.
 
-## 9. Threats to Validity
+Positive reduction percentages indicate lower observed values.
+Negative percentages indicate an increase. Percentage changes
+in temperature are descriptive rather than efficiency measures.
 
-### Internal Validity
 
-Only one completed benchmark was evaluated per architecture. Starting temperatures and live camera inputs varied between runs. Runtime builds, image processing implementations and inference measurement boundaries also differed.
+## Additional Research Reports
 
-Consequently, the observed differences cannot be attributed exclusively to model architecture or programming language.
+- [Original E1-E5 evaluation](README_E1_E5.md)
+- [YOLO11n experiments](../yolo11n/README.md)
+- [YOLO26n experiments](../yolo26n/README.md)
+- [COCO128 versus custom V3](../coco_vs_custom/README.md)
+- [Consolidated numerical results](comparison.csv)
 
-### External Validity
-
-Experiments were conducted on a single Raspberry Pi platform under a fixed two-FPS workload. Results do not establish maximum achievable throughput or performance under all operating conditions.
-
-### Measurement Limitations
-
-Resource measurements were sampled at five-second intervals. Reported resource peaks are sampled peaks rather than guaranteed instantaneous maxima.
-
-CPU utilization and temperature are not direct measurements of electrical power or energy consumption.
-
-### Model Accuracy Limitations
-
-COCO128 was used for architectural evaluation and does not provide an independent assessment of wolf detection accuracy.
-
-The final production model must be evaluated using a separate wildlife dataset with representative environmental conditions.
-
-## 10. Future Work
-
-The next development phase consists of:
-
-1. Constructing a consolidated wildlife dataset.
-2. Implementing a reproducible preprocessing and validation pipeline.
-3. Training specialized detection models for wolves, dogs and foxes.
-4. Evaluating wolf-specific precision, recall and false-positive rates.
-5. Exporting the selected model to NCNN.
-6. Integrating the model into the Rust inference service.
-7. Developing the observability dashboard.
-8. Integrating a speaker module with temporal confirmation and alert cooldown policies.
-9. Benchmarking the fully integrated edge system.
-
-## 11. Reproducibility
-
-Generate consolidated graphs:
-
-```bash
-python benchmarks/scripts/generate_graphs.py --group all
-```
-
-Generate consolidated numerical results:
+## Reproducibility
 
 ```bash
 python benchmarks/scripts/generate_comparison.py --group all
+python benchmarks/scripts/generate_graphs.py --group all
 ```
 
-Original benchmark measurements are preserved in the YOLO11n and YOLO26n result directories.
 
-## 12. Conclusion
+## Future Work
 
-The experimental results support E5 as the preferred deployment architecture for the evaluated edge inference workload.
+- Real-time observability dashboard.
+- Telegram notifications.
+- Acoustic alert integration.
+- Temporal confirmation and alert cooldown.
+- Integrated system benchmarking.
+- Independent outdoor wildlife validation.
 
-The architecture provides a strong foundation for resource-efficient wildlife monitoring on the Raspberry Pi. Final production readiness remains dependent on specialized model accuracy, integrated system performance and outdoor validation.
+## Conclusion
+
+The experiments establish a resource-efficient deployment
+architecture for controlled wildlife detection on Raspberry Pi.
+
+Production readiness remains dependent on model accuracy,
+environmental validation and integrated system evaluation.

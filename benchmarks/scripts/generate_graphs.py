@@ -16,7 +16,7 @@ parser = argparse.ArgumentParser(
 
 parser.add_argument(
     "--group",
-    choices=["yolo11n", "yolo26n", "all"],
+    choices=["yolo11n", "yolo26n", "all", "coco_vs_custom"],
     default="yolo26n",
     help="Experiment group to visualize"
 )
@@ -26,8 +26,9 @@ args = parser.parse_args()
 
 EXPERIMENT_GROUPS = {
     "yolo11n": ["E1", "E2", "E3"],
-    "yolo26n": ["E4", "E5"],
-    "all": ["E1", "E2", "E3", "E4", "E5"],
+    "yolo26n": ["E4", "E5", "E7"],
+    "all": ["E1", "E2", "E3", "E4", "E5", "E7"],
+    "coco_vs_custom": ["E5", "E7"],
 }
 
 
@@ -37,6 +38,7 @@ EXPERIMENT_DIRECTORIES = {
     "E3": RESULTS / "yolo11n" / "e3",
     "E4": RESULTS / "yolo26n" / "e4",
     "E5": RESULTS / "yolo26n" / "e5",
+    "E7": RESULTS / "yolo26n" / "e7",
 }
 
 
@@ -53,6 +55,7 @@ COLORS = {
     "E3": "#059669",
     "E4": "#7c3aed",
     "E5": "#ea580c",
+    "E7": "#0891b2",
 }
 
 
@@ -62,6 +65,7 @@ DOCKER_DISK_MB = {
     "E3": 210,
     "E4": 846,
     "E5": 209,
+    "E7": 209,
 }
 
 
@@ -71,6 +75,7 @@ DOCKER_CONTENT_MB = {
     "E3": 55.4,
     "E4": 216,
     "E5": 54.6,
+    "E7": 54.6,
 }
 
 

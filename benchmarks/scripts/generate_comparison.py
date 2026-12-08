@@ -50,13 +50,24 @@ EXPERIMENTS = {
         "docker_disk_mb": 209,
         "docker_content_mb": 54.6,
     },
+
+    "E7": {
+        "model": "YOLO26n V3",
+        "language": "Rust",
+        "backend": "Native NCNN",
+        "directory": RESULTS / "yolo26n" / "e7",
+        "docker_disk_mb": 209,
+        "docker_content_mb": 54.6,
+    },
+
 }
 
 
 GROUPS = {
     "yolo11n": ["E1", "E2", "E3"],
-    "yolo26n": ["E4", "E5"],
-    "all": ["E1", "E2", "E3", "E4", "E5"],
+    "yolo26n": ["E4", "E5", "E7"],
+    "all": ["E1", "E2", "E3", "E4", "E5", "E7"],
+    "coco_vs_custom": ["E5", "E7"],
 }
 
 

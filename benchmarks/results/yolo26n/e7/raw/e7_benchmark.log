@@ -1,0 +1,272 @@
+==================================================
+WHERE-WOLF BENCHMARK
+Experiment: E7
+Container: where-wolf-v3
+Duration: 600 seconds
+Target FPS: 2.0
+==================================================
+[0:34:36.264579002] [3575]  INFO Camera camera_manager.cpp:340 libcamera v0.7.2+rpt20260817
+[0:34:36.284047762] [3587]  INFO RPI pipeline_base.cpp:1133 Using configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:34:36.311324169] [3587]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/vc4/imx219.json
+[0:34:36.317453743] [3587]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc/i2c0mux/i2c@1/imx219@10' for pipeline handler rpi/vc4
+[0:34:36.317532688] [3587]  INFO RPI vc4.cpp:445 Registered camera /base/soc/i2c0mux/i2c@1/imx219@10 to Unicam device /dev/media0 and ISP device /dev/media2
+[0:34:36.324365910] [3575]  INFO Camera camera.cpp:1216 configuring streams: (0) 800x600-RGB888/SMPTE170M/Rec709/None/Full (1) 1640x1232-SBGGR10_CSI2P/RAW
+[0:34:36.324799688] [3587]  INFO RPI vc4.cpp:620 Sensor: /base/soc/i2c0mux/i2c@1/imx219@10 - Selected sensor format: 1640x1232-SBGGR10_1X10/RAW - Selected unicam format: 1640x1232-pBAA/RAW
+Camera stream available on port 8002
+Warming up model with 5 requests...
+Starting temperature: 49.173 C
+Benchmark started
+[5/600s] CPU: 23.3% | Container CPU: 80.0% | Container RAM: 46.5 MiB | Temp: 47.2 C
+[10/600s] CPU: 23.2% | Container CPU: 78.8% | Container RAM: 47.0 MiB | Temp: 48.2 C
+[15/600s] CPU: 22.7% | Container CPU: 77.3% | Container RAM: 46.7 MiB | Temp: 47.2 C
+[20/600s] CPU: 25.2% | Container CPU: 86.2% | Container RAM: 46.9 MiB | Temp: 49.2 C
+[25/600s] CPU: 23.9% | Container CPU: 81.5% | Container RAM: 47.0 MiB | Temp: 47.7 C
+[30/600s] CPU: 23.9% | Container CPU: 82.3% | Container RAM: 46.7 MiB | Temp: 49.2 C
+[35/600s] CPU: 23.7% | Container CPU: 80.7% | Container RAM: 47.0 MiB | Temp: 49.7 C
+[40/600s] CPU: 23.0% | Container CPU: 79.3% | Container RAM: 46.6 MiB | Temp: 50.1 C
+[45/600s] CPU: 23.6% | Container CPU: 79.9% | Container RAM: 47.0 MiB | Temp: 49.7 C
+[50/600s] CPU: 23.5% | Container CPU: 80.0% | Container RAM: 46.6 MiB | Temp: 49.7 C
+[55/600s] CPU: 22.6% | Container CPU: 76.8% | Container RAM: 46.8 MiB | Temp: 50.1 C
+[60/600s] CPU: 23.6% | Container CPU: 78.7% | Container RAM: 46.9 MiB | Temp: 50.6 C
+[65/600s] CPU: 23.4% | Container CPU: 79.2% | Container RAM: 47.1 MiB | Temp: 51.1 C
+[70/600s] CPU: 23.3% | Container CPU: 80.0% | Container RAM: 46.6 MiB | Temp: 51.1 C
+[75/600s] CPU: 23.3% | Container CPU: 79.9% | Container RAM: 46.9 MiB | Temp: 50.1 C
+[80/600s] CPU: 23.8% | Container CPU: 79.8% | Container RAM: 47.1 MiB | Temp: 51.1 C
+[85/600s] CPU: 23.8% | Container CPU: 82.3% | Container RAM: 46.9 MiB | Temp: 51.1 C
+[90/600s] CPU: 24.6% | Container CPU: 84.4% | Container RAM: 47.0 MiB | Temp: 50.6 C
+[95/600s] CPU: 22.8% | Container CPU: 78.9% | Container RAM: 46.9 MiB | Temp: 50.6 C
+[100/600s] CPU: 23.0% | Container CPU: 79.1% | Container RAM: 46.9 MiB | Temp: 52.6 C
+[105/600s] CPU: 22.5% | Container CPU: 77.8% | Container RAM: 46.8 MiB | Temp: 52.1 C
+[110/600s] CPU: 24.8% | Container CPU: 83.1% | Container RAM: 47.0 MiB | Temp: 51.6 C
+[115/600s] CPU: 23.8% | Container CPU: 80.8% | Container RAM: 46.7 MiB | Temp: 51.6 C
+[120/600s] CPU: 23.9% | Container CPU: 81.7% | Container RAM: 47.1 MiB | Temp: 53.1 C
+[125/600s] CPU: 23.4% | Container CPU: 80.7% | Container RAM: 47.1 MiB | Temp: 51.6 C
+[130/600s] CPU: 23.4% | Container CPU: 80.8% | Container RAM: 46.8 MiB | Temp: 51.6 C
+[135/600s] CPU: 23.4% | Container CPU: 79.7% | Container RAM: 47.2 MiB | Temp: 52.6 C
+[140/600s] CPU: 25.6% | Container CPU: 87.0% | Container RAM: 46.9 MiB | Temp: 52.1 C
+[145/600s] CPU: 23.3% | Container CPU: 79.7% | Container RAM: 47.0 MiB | Temp: 52.6 C
+[150/600s] CPU: 22.7% | Container CPU: 77.4% | Container RAM: 47.0 MiB | Temp: 53.1 C
+[155/600s] CPU: 23.1% | Container CPU: 79.7% | Container RAM: 47.0 MiB | Temp: 53.1 C
+[160/600s] CPU: 23.3% | Container CPU: 79.0% | Container RAM: 46.9 MiB | Temp: 52.6 C
+[165/600s] CPU: 23.8% | Container CPU: 81.0% | Container RAM: 46.9 MiB | Temp: 52.1 C
+[170/600s] CPU: 24.2% | Container CPU: 83.4% | Container RAM: 46.8 MiB | Temp: 53.1 C
+[175/600s] CPU: 23.3% | Container CPU: 80.7% | Container RAM: 46.7 MiB | Temp: 54.0 C
+[180/600s] CPU: 22.3% | Container CPU: 77.3% | Container RAM: 46.8 MiB | Temp: 52.6 C
+[185/600s] CPU: 23.0% | Container CPU: 80.7% | Container RAM: 46.8 MiB | Temp: 53.6 C
+[190/600s] CPU: 23.5% | Container CPU: 80.4% | Container RAM: 46.7 MiB | Temp: 52.6 C
+[195/600s] CPU: 23.9% | Container CPU: 82.2% | Container RAM: 46.7 MiB | Temp: 54.0 C
+[200/600s] CPU: 24.1% | Container CPU: 81.1% | Container RAM: 46.6 MiB | Temp: 53.1 C
+[205/600s] CPU: 23.5% | Container CPU: 81.5% | Container RAM: 47.0 MiB | Temp: 54.0 C
+[210/600s] CPU: 23.3% | Container CPU: 79.1% | Container RAM: 46.7 MiB | Temp: 53.1 C
+[215/600s] CPU: 23.2% | Container CPU: 80.6% | Container RAM: 46.8 MiB | Temp: 54.0 C
+[220/600s] CPU: 22.8% | Container CPU: 78.6% | Container RAM: 46.9 MiB | Temp: 54.0 C
+[225/600s] CPU: 22.9% | Container CPU: 78.8% | Container RAM: 46.6 MiB | Temp: 53.6 C
+[230/600s] CPU: 24.8% | Container CPU: 84.2% | Container RAM: 47.2 MiB | Temp: 54.5 C
+[235/600s] CPU: 23.4% | Container CPU: 80.6% | Container RAM: 47.0 MiB | Temp: 53.1 C
+[240/600s] CPU: 23.4% | Container CPU: 80.4% | Container RAM: 46.8 MiB | Temp: 53.1 C
+[245/600s] CPU: 23.2% | Container CPU: 79.8% | Container RAM: 46.9 MiB | Temp: 53.6 C
+[250/600s] CPU: 22.6% | Container CPU: 77.9% | Container RAM: 46.7 MiB | Temp: 52.6 C
+[255/600s] CPU: 22.9% | Container CPU: 78.2% | Container RAM: 46.8 MiB | Temp: 54.0 C
+[260/600s] CPU: 24.8% | Container CPU: 84.7% | Container RAM: 46.7 MiB | Temp: 53.1 C
+[265/600s] CPU: 23.6% | Container CPU: 80.6% | Container RAM: 46.8 MiB | Temp: 54.5 C
+[270/600s] CPU: 23.4% | Container CPU: 80.0% | Container RAM: 46.8 MiB | Temp: 53.6 C
+[275/600s] CPU: 23.7% | Container CPU: 81.3% | Container RAM: 46.8 MiB | Temp: 54.5 C
+[280/600s] CPU: 25.1% | Container CPU: 87.3% | Container RAM: 46.8 MiB | Temp: 53.6 C
+[285/600s] CPU: 24.2% | Container CPU: 81.7% | Container RAM: 46.9 MiB | Temp: 54.0 C
+[290/600s] CPU: 23.5% | Container CPU: 79.9% | Container RAM: 47.3 MiB | Temp: 54.5 C
+[295/600s] CPU: 23.9% | Container CPU: 82.1% | Container RAM: 47.2 MiB | Temp: 53.6 C
+[300/600s] CPU: 22.4% | Container CPU: 76.6% | Container RAM: 47.0 MiB | Temp: 54.5 C
+[305/600s] CPU: 22.8% | Container CPU: 76.3% | Container RAM: 47.0 MiB | Temp: 53.6 C
+[310/600s] CPU: 22.9% | Container CPU: 77.4% | Container RAM: 47.0 MiB | Temp: 54.5 C
+[315/600s] CPU: 23.1% | Container CPU: 78.3% | Container RAM: 47.0 MiB | Temp: 53.6 C
+[320/600s] CPU: 23.8% | Container CPU: 81.4% | Container RAM: 47.1 MiB | Temp: 53.6 C
+[325/600s] CPU: 22.7% | Container CPU: 77.9% | Container RAM: 46.8 MiB | Temp: 54.5 C
+[330/600s] CPU: 23.7% | Container CPU: 83.1% | Container RAM: 46.9 MiB | Temp: 53.6 C
+[335/600s] CPU: 23.7% | Container CPU: 81.9% | Container RAM: 46.8 MiB | Temp: 54.5 C
+[340/600s] CPU: 23.4% | Container CPU: 83.7% | Container RAM: 46.8 MiB | Temp: 54.0 C
+[345/600s] CPU: 23.4% | Container CPU: 80.0% | Container RAM: 47.0 MiB | Temp: 54.0 C
+[350/600s] CPU: 24.6% | Container CPU: 84.8% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[355/600s] CPU: 23.5% | Container CPU: 80.0% | Container RAM: 47.1 MiB | Temp: 54.0 C
+[360/600s] CPU: 23.6% | Container CPU: 79.7% | Container RAM: 46.8 MiB | Temp: 55.0 C
+[365/600s] CPU: 22.7% | Container CPU: 77.4% | Container RAM: 47.2 MiB | Temp: 54.0 C
+[370/600s] CPU: 23.2% | Container CPU: 80.6% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[375/600s] CPU: 23.9% | Container CPU: 81.2% | Container RAM: 46.8 MiB | Temp: 55.0 C
+[380/600s] CPU: 23.9% | Container CPU: 82.1% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[385/600s] CPU: 24.1% | Container CPU: 82.6% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[390/600s] CPU: 22.8% | Container CPU: 78.1% | Container RAM: 47.2 MiB | Temp: 55.0 C
+[395/600s] CPU: 22.4% | Container CPU: 77.4% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[400/600s] CPU: 22.5% | Container CPU: 75.8% | Container RAM: 47.0 MiB | Temp: 55.0 C
+[405/600s] CPU: 23.7% | Container CPU: 78.2% | Container RAM: 47.0 MiB | Temp: 54.0 C
+[410/600s] CPU: 25.8% | Container CPU: 86.4% | Container RAM: 47.1 MiB | Temp: 55.0 C
+[415/600s] CPU: 23.5% | Container CPU: 80.3% | Container RAM: 47.2 MiB | Temp: 55.0 C
+[420/600s] CPU: 23.1% | Container CPU: 80.4% | Container RAM: 46.7 MiB | Temp: 54.0 C
+[425/600s] CPU: 24.0% | Container CPU: 81.5% | Container RAM: 47.2 MiB | Temp: 54.5 C
+[430/600s] CPU: 23.9% | Container CPU: 82.0% | Container RAM: 46.9 MiB | Temp: 55.5 C
+[435/600s] CPU: 24.0% | Container CPU: 81.7% | Container RAM: 46.8 MiB | Temp: 55.5 C
+[440/600s] CPU: 24.5% | Container CPU: 82.4% | Container RAM: 47.1 MiB | Temp: 54.5 C
+[445/600s] CPU: 23.0% | Container CPU: 78.0% | Container RAM: 47.0 MiB | Temp: 55.0 C
+[450/600s] CPU: 23.4% | Container CPU: 79.6% | Container RAM: 47.2 MiB | Temp: 55.5 C
+[455/600s] CPU: 23.8% | Container CPU: 80.0% | Container RAM: 46.7 MiB | Temp: 55.0 C
+[460/600s] CPU: 23.5% | Container CPU: 80.5% | Container RAM: 46.9 MiB | Temp: 55.0 C
+[465/600s] CPU: 24.3% | Container CPU: 84.7% | Container RAM: 46.8 MiB | Temp: 55.0 C
+[470/600s] CPU: 24.6% | Container CPU: 83.3% | Container RAM: 46.8 MiB | Temp: 55.0 C
+[475/600s] CPU: 23.2% | Container CPU: 80.5% | Container RAM: 47.0 MiB | Temp: 55.0 C
+[480/600s] CPU: 23.5% | Container CPU: 78.8% | Container RAM: 46.9 MiB | Temp: 55.0 C
+[485/600s] CPU: 23.5% | Container CPU: 82.5% | Container RAM: 47.0 MiB | Temp: 56.5 C
+[490/600s] CPU: 23.2% | Container CPU: 80.1% | Container RAM: 46.9 MiB | Temp: 56.0 C
+[495/600s] CPU: 23.4% | Container CPU: 80.5% | Container RAM: 47.1 MiB | Temp: 56.5 C
+[500/600s] CPU: 23.4% | Container CPU: 79.0% | Container RAM: 47.1 MiB | Temp: 55.5 C
+[505/600s] CPU: 23.6% | Container CPU: 79.4% | Container RAM: 46.9 MiB | Temp: 56.0 C
+[510/600s] CPU: 23.9% | Container CPU: 81.3% | Container RAM: 47.0 MiB | Temp: 55.0 C
+[515/600s] CPU: 23.3% | Container CPU: 80.2% | Container RAM: 46.9 MiB | Temp: 55.5 C
+[520/600s] CPU: 23.1% | Container CPU: 78.7% | Container RAM: 46.9 MiB | Temp: 55.0 C
+[525/600s] CPU: 23.1% | Container CPU: 78.4% | Container RAM: 46.8 MiB | Temp: 55.0 C
+[530/600s] CPU: 24.4% | Container CPU: 82.3% | Container RAM: 46.7 MiB | Temp: 55.0 C
+[535/600s] CPU: 23.2% | Container CPU: 81.4% | Container RAM: 47.0 MiB | Temp: 55.5 C
+[540/600s] CPU: 23.7% | Container CPU: 80.7% | Container RAM: 47.0 MiB | Temp: 55.5 C
+[545/600s] CPU: 22.8% | Container CPU: 78.0% | Container RAM: 47.2 MiB | Temp: 55.5 C
+[550/600s] CPU: 22.8% | Container CPU: 76.6% | Container RAM: 46.6 MiB | Temp: 55.0 C
+[555/600s] CPU: 23.8% | Container CPU: 80.1% | Container RAM: 46.9 MiB | Temp: 55.5 C
+[560/600s] CPU: 25.6% | Container CPU: 86.0% | Container RAM: 47.0 MiB | Temp: 56.0 C
+[565/600s] CPU: 23.9% | Container CPU: 81.4% | Container RAM: 47.2 MiB | Temp: 55.5 C
+[570/600s] CPU: 24.4% | Container CPU: 83.2% | Container RAM: 46.9 MiB | Temp: 54.5 C
+[575/600s] CPU: 23.9% | Container CPU: 81.1% | Container RAM: 47.1 MiB | Temp: 55.5 C
+[580/600s] CPU: 23.8% | Container CPU: 83.3% | Container RAM: 46.9 MiB | Temp: 56.0 C
+[585/600s] CPU: 23.0% | Container CPU: 79.8% | Container RAM: 47.0 MiB | Temp: 55.5 C
+[590/600s] CPU: 25.6% | Container CPU: 89.7% | Container RAM: 47.0 MiB | Temp: 56.0 C
+[595/600s] CPU: 22.9% | Container CPU: 79.4% | Container RAM: 47.1 MiB | Temp: 55.5 C
+[600/600s] CPU: 23.9% | Container CPU: 80.7% | Container RAM: 47.0 MiB | Temp: 56.5 C
+where-wolf-v3
+
+BENCHMARK FINISHED
+{
+    "experiment": "E7",
+    "stop_reason": "Completed",
+    "duration_seconds": 600.0,
+    "target_fps": 2.0,
+    "target_requests": 1200,
+    "attempted_requests": 1200,
+    "missed_requests": 0,
+    "successful_requests": 1200,
+    "failed_requests": 0,
+    "actual_fps": 2.0,
+    "resource_samples": 120,
+    "starting_temperature": 49.173,
+    "final_temperature": 55.017,
+    "temperature_increase": 5.84,
+    "initial_throttling": "0x50000",
+    "final_throttling": "0x50000",
+    "host_cpu_percent": {
+        "mean": 23.571,
+        "median": 23.495,
+        "minimum": 22.31,
+        "maximum": 25.81,
+        "std_dev": 0.696,
+        "p95": 24.85,
+        "p99": 25.61
+    },
+    "container_cpu_percent": {
+        "mean": 80.624,
+        "median": 80.375,
+        "minimum": 75.77,
+        "maximum": 89.69,
+        "std_dev": 2.413,
+        "p95": 84.79,
+        "p99": 87.29
+    },
+    "container_cpu_normalized_percent": {
+        "mean": 20.156,
+        "median": 20.09,
+        "minimum": 18.94,
+        "maximum": 22.42,
+        "std_dev": 0.603,
+        "p95": 21.2,
+        "p99": 21.82
+    },
+    "host_ram_mib": {
+        "mean": 623.299,
+        "median": 623.255,
+        "minimum": 617.96,
+        "maximum": 628.43,
+        "std_dev": 2.14,
+        "p95": 626.57,
+        "p99": 628.15
+    },
+    "container_memory_total_mib": {
+        "mean": 46.911,
+        "median": 46.905,
+        "minimum": 46.45,
+        "maximum": 47.26,
+        "std_dev": 0.164,
+        "p95": 47.2,
+        "p99": 47.23
+    },
+    "container_ram_mib": {
+        "mean": 46.911,
+        "median": 46.905,
+        "minimum": 46.45,
+        "maximum": 47.26,
+        "std_dev": 0.164,
+        "p95": 47.2,
+        "p99": 47.23
+    },
+    "temperature_c": {
+        "mean": 53.54,
+        "median": 54.043,
+        "minimum": 47.225,
+        "maximum": 56.478,
+        "std_dev": 2.047,
+        "p95": 55.991,
+        "p99": 56.478
+    },
+    "cpu_frequency_mhz": {
+        "mean": 1726.667,
+        "median": 1800.0,
+        "minimum": 700.0,
+        "maximum": 1800.0,
+        "std_dev": 274.388,
+        "p95": 1800.0,
+        "p99": 1800.0
+    },
+    "inference_ms": {
+        "mean": 108.147,
+        "median": 105.4,
+        "minimum": 88.35,
+        "maximum": 278.6,
+        "std_dev": 15.171,
+        "p95": 131.4,
+        "p99": 152.02
+    },
+    "service_latency_ms": {
+        "mean": 137.437,
+        "median": 133.095,
+        "minimum": 115.41,
+        "maximum": 306.08,
+        "std_dev": 18.027,
+        "p95": 173.74,
+        "p99": 193.12
+    },
+    "http_latency_ms": {
+        "mean": 140.509,
+        "median": 135.999,
+        "minimum": 118.378,
+        "maximum": 308.879,
+        "std_dev": 18.225,
+        "p95": 177.702,
+        "p99": 197.314
+    },
+    "camera_pipeline_ms": {
+        "mean": 156.887,
+        "median": 151.4,
+        "minimum": 133.498,
+        "maximum": 323.973,
+        "std_dev": 20.088,
+        "p95": 200.295,
+        "p99": 223.75
+    }
+}
+
+Results saved:
+/home/where-wolf/benchmarks/results/E7_20261202_012921_resources.csv
+/home/where-wolf/benchmarks/results/E7_20261202_012921_requests.csv
+/home/where-wolf/benchmarks/results/E7_20261202_012921_summary.json
