@@ -1,0 +1,20 @@
+# Milestone 1B local stack. Production integrations and Pi device mappings follow later.
+services:
+  inference:
+    image: where-wolf/detection:0.7.0-wolf-v3-rust-ncnn
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+  camera:
+    image: where-wolf/camera-rust:milestone-1b
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      inference:
+        condition: service_started
+    environment:
+      CAMERA_MODE: mock
+      INFERENCE_TIMEOUT_SECONDS: ${INFERENCE_TIMEOUT_SECONDS:-3}
+    ports:
+      - "127.0.0.1:${CAMERA_PUBLISHED_PORT:-8002}:8002"

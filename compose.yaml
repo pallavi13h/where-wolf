@@ -1,0 +1,59 @@
+services:
+  inference:
+    image: where-wolf/detection:0.7.0-wolf-v3-rust-ncnn
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+  camera:
+    image: where-wolf/camera-rust:milestone-3
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      inference:
+        condition: service_started
+      event-manager:
+        condition: service_started
+    environment:
+      CAMERA_MODE: ${CAMERA_MODE:-mock}
+      CAMERA_ID: ${CAMERA_ID:-camera-1}
+      INFERENCE_TIMEOUT_SECONDS: ${INFERENCE_TIMEOUT_SECONDS:-3}
+      CAMERA_EVENT_WS_URL: ws://event-manager:8003/ws/camera
+      CAMERA_EVENT_MAX_AGE_SECONDS: ${FRAME_MAX_AGE_SECONDS:-10}
+  event-manager:
+    image: where-wolf/event-manager:milestone-3
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      CAMERA_ID: ${CAMERA_ID:-camera-1}
+      ALERT_CLASS: ${ALERT_CLASS:-Wolf}
+      ALERT_MIN_CONFIDENCE: ${ALERT_MIN_CONFIDENCE:-0.60}
+      ALERT_CONSECUTIVE_FRAMES: ${ALERT_CONSECUTIVE_FRAMES:-3}
+      FRAME_MAX_AGE_SECONDS: ${FRAME_MAX_AGE_SECONDS:-10}
+      ALERT_MAX_AGE_SECONDS: ${ALERT_MAX_AGE_SECONDS:-60}
+      TELEGRAM_MODE: ${TELEGRAM_MODE:-disabled}
+      TELEGRAM_COOLDOWN_SECONDS: ${TELEGRAM_COOLDOWN_SECONDS:-60}
+      TELEGRAM_TIMEOUT_SECONDS: ${TELEGRAM_TIMEOUT_SECONDS:-5}
+      TELEGRAM_MAX_ATTEMPTS: ${TELEGRAM_MAX_ATTEMPTS:-3}
+      SPEAKER_MODE: ${SPEAKER_MODE:-disabled}
+      SPEAKER_ALSA_DEVICE: ${SPEAKER_ALSA_DEVICE:-default}
+      SPEAKER_COOLDOWN_SECONDS: ${SPEAKER_COOLDOWN_SECONDS:-60}
+      SPEAKER_TIMEOUT_SECONDS: ${SPEAKER_TIMEOUT_SECONDS:-10}
+    volumes:
+      - event-gallery:/data
+  dashboard:
+    image: where-wolf/dashboard:milestone-4
+    platform: linux/arm64
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      event-manager:
+        condition: service_started
+    environment:
+      DASHBOARD_METRICS_MODE: ${DASHBOARD_METRICS_MODE:-mock}
+      ALERT_CLASS: ${ALERT_CLASS:-Wolf}
+    ports:
+      - "${DASHBOARD_HOST_BIND:-127.0.0.1}:${DASHBOARD_PORT:-8080}:8080"
+volumes:
+  event-gallery:

@@ -1,0 +1,9 @@
+# The dashboard is published by compose.yaml. This override also publishes
+# the internal health and event APIs on loopback for local validation.
+services:
+  camera:
+    ports:
+      - "127.0.0.1:${CAMERA_PUBLISHED_PORT:-8002}:8002"
+  event-manager:
+    ports:
+      - "127.0.0.1:${EVENT_PUBLISHED_PORT:-8003}:8003"

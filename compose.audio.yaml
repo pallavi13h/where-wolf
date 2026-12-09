@@ -1,0 +1,14 @@
+services:
+  event-manager:
+    devices:
+      - "${ALSA_CONTROL_NODE:-/dev/snd/controlC0}:${ALSA_CONTROL_NODE:-/dev/snd/controlC0}:rw"
+      - "${ALSA_PLAYBACK_NODE:-/dev/snd/pcmC0D0p}:${ALSA_PLAYBACK_NODE:-/dev/snd/pcmC0D0p}:rw"
+    group_add:
+      - "${ALSA_AUDIO_GID:?Set ALSA_AUDIO_GID to the host audio group ID}"
+    volumes:
+      - type: bind
+        source: ${SPEAKER_HOST_WAV:?Set SPEAKER_HOST_WAV to an existing prerecorded WAV}
+        target: /audio/alert.wav
+        read_only: true
+        bind:
+          create_host_path: false

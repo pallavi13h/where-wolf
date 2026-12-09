@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where-Wolf | Edge AI Monitoring System</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div>
+        <h1>Where-Wolf</h1>
+        <p>Edge AI Monitoring System</p>
+      </div>
+      <div class="overview-status">
+        <span id="overall" class="badge" data-tone="waiting" role="status">Connecting</span>
+        <span id="updated">Waiting for the first sample</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">System overview</h2>
+        <span id="metrics-source" class="source">Waiting for metrics source</span>
+      </div>
+      <dl class="metrics">
+        <div class="panel metric">
+          <dt>CPU utilization</dt>
+          <dd id="cpu" class="metric-value">Unavailable</dd>
+          <dd class="metric-detail">Aggregate across all cores</dd>
+        </div>
+        <div class="panel metric">
+          <dt>Host memory</dt>
+          <dd id="memory" class="metric-value">Unavailable</dd>
+          <dd id="memory-detail" class="metric-detail">Capacity unavailable</dd>
+        </div>
+        <div class="panel metric">
+          <dt>CPU temperature</dt>
+          <dd id="temperature" class="metric-value">Unavailable</dd>
+          <dd class="metric-detail">CPU thermal sensor</dd>
+        </div>
+        <div class="panel metric">
+          <dt id="event-metric-label">Confirmed wolf events</dt>
+          <dd id="confirmed" class="metric-value">Unavailable</dd>
+          <dd class="metric-detail">Last five minutes</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="host-title">
+      <div class="section-heading">
+        <h2 id="host-title">Host metrics</h2>
+        <p>Last five minutes</p>
+      </div>
+      <div class="charts">
+        <figure class="panel chart">
+          <figcaption><h3>CPU utilization</h3><span>%</span></figcaption>
+          <div class="plot">
+            <canvas id="cpu-chart" role="img" aria-label="CPU utilization over the last five minutes"></canvas>
+            <p class="chart-unavailable" data-empty="cpu-chart">Waiting for CPU samples</p>
+          </div>
+        </figure>
+        <figure class="panel chart">
+          <figcaption><h3>Memory consumption</h3><span>MiB</span></figcaption>
+          <div class="plot">
+            <canvas id="memory-chart" role="img" aria-label="Memory consumption over the last five minutes"></canvas>
+            <p class="chart-unavailable" data-empty="memory-chart">Waiting for memory samples</p>
+          </div>
+        </figure>
+        <figure class="panel chart">
+          <figcaption><h3>CPU temperature</h3><span>°C</span></figcaption>
+          <div class="plot">
+            <canvas id="temperature-chart" role="img" aria-label="CPU temperature over the last five minutes"></canvas>
+            <p class="chart-unavailable" data-empty="temperature-chart">Waiting for temperature samples</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="activity-grid">
+      <section class="panel activity" aria-labelledby="activity-title">
+        <div class="panel-heading">
+          <h2 id="activity-title">Detection activity</h2>
+          <p>Rolling five-minute counts</p>
+        </div>
+        <dl class="activity-counts">
+          <div>
+            <dt><span class="series series-event" aria-hidden="true"></span> Confirmed events</dt>
+            <dd id="activity-confirmed">Unavailable</dd>
+          </div>
+          <div>
+            <dt><span class="series series-frame" aria-hidden="true"></span> <span id="frame-label">Wolf-positive frames</span></dt>
+            <dd id="positive">Unavailable</dd>
+          </div>
+        </dl>
+        <figure class="plot activity-plot">
+          <canvas id="activity-chart" role="img" aria-label="Rolling counts of confirmed events and positive frames"></canvas>
+          <p class="chart-unavailable" data-empty="activity-chart">Waiting for detection statistics</p>
+        </figure>
+        <p class="activity-note">One confirmation can span multiple positive frames. Counts describe detections.</p>
+      </section>
+
+      <section class="panel gallery" aria-labelledby="gallery-title">
+        <div class="panel-heading">
+          <h2 id="gallery-title">Recent detections</h2>
+          <p id="gallery-state">Waiting for the event manager</p>
+        </div>
+        <ol id="gallery" class="photo-grid" aria-label="Confirmed wolf photographs, newest first" hidden></ol>
+        <div id="gallery-empty" class="empty">
+          <h3 id="empty-title">Waiting for detections</h3>
+          <p id="empty-detail">The gallery will show the latest confirmed wolf photographs.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="details-grid">
+      <section class="panel details" aria-labelledby="services-title">
+        <div class="panel-heading"><h2 id="services-title">Service health</h2></div>
+        <ul class="service-list">
+          <li><div><h3>V3 inference service</h3><p id="inference-detail">Waiting for a health check</p></div><span id="inference-status" class="badge" data-tone="waiting">Starting</span></li>
+          <li><div><h3>Rust camera service</h3><p id="camera-detail">Waiting for a health check</p></div><span id="camera-status" class="badge" data-tone="waiting">Starting</span></li>
+          <li><div><h3>Event manager</h3><p id="manager-detail">Waiting for the event feed</p></div><span id="manager-status" class="badge" data-tone="waiting">Starting</span></li>
+          <li><div><h3>Telegram worker</h3><p id="telegram-detail">Waiting for worker status</p></div><span id="telegram-status" class="badge" data-tone="waiting">Unknown</span></li>
+          <li><div><h3>Speaker worker</h3><p id="speaker-detail">Waiting for worker status</p></div><span id="speaker-status" class="badge" data-tone="waiting">Unknown</span></li>
+          <li><div><h3>Dashboard WebSocket</h3><p id="browser-detail">Connecting to the dashboard</p></div><span id="browser-status" class="badge" data-tone="waiting">Connecting</span></li>
+        </ul>
+      </section>
+
+      <section class="panel details model" aria-labelledby="model-title">
+        <div class="panel-heading"><h2 id="model-title">Model information</h2></div>
+        <dl>
+          <div><dt>Model</dt><dd>YOLO26n V3</dd></div>
+          <div><dt>Runtime</dt><dd>Rust NCNN</dd></div>
+          <div><dt>Architecture</dt><dd>ARM64</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Native Pi settings. Pair with the camera device override produced by
+# configure-pi-camera.sh from the device nodes on the deployment host.
+services:
+  camera:
+    environment:
+      CAMERA_MODE: pi
+    volumes:
+      - type: bind
+        source: /run/udev/data
+        target: /run/udev/data
+        read_only: true
+        bind:
+          create_host_path: false
+  dashboard:
+    environment:
+      DASHBOARD_METRICS_MODE: host
+      DASHBOARD_THERMAL_PATH: ${DASHBOARD_THERMAL_PATH:-/sys/class/thermal/thermal_zone0/temp}
+    volumes:
+      - type: bind
+        source: /proc/stat
+        target: /host/stat
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /proc/meminfo
+        target: /host/meminfo
+        read_only: true
+        bind:
+          create_host_path: false

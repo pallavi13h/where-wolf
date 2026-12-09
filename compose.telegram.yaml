@@ -1,0 +1,13 @@
+services:
+  event-manager:
+    environment:
+      TELEGRAM_BOT_TOKEN_FILE: /run/secrets/telegram_bot_token
+      TELEGRAM_CHAT_ID_FILE: /run/secrets/telegram_chat_id
+    secrets:
+      - telegram_bot_token
+      - telegram_chat_id
+secrets:
+  telegram_bot_token:
+    file: ${TELEGRAM_HOST_TOKEN_FILE:-./secrets/telegram_bot_token}
+  telegram_chat_id:
+    file: ${TELEGRAM_HOST_CHAT_FILE:-./secrets/telegram_chat_id}

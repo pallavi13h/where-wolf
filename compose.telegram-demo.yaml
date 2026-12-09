@@ -1,0 +1,29 @@
+# Opt-in Windows ARM64-emulation test. Pair with compose.telegram.yaml.
+services:
+  camera:
+    environment:
+      CAMERA_MODE: mock
+      CAMERA_MOCK_JPEG: /fixtures/wolf.jpg
+      INFERENCE_TIMEOUT_SECONDS: "45"
+      CAMERA_EVENT_MAX_AGE_SECONDS: "45"
+    volumes:
+      - type: bind
+        source: ${TELEGRAM_TEST_JPEG:?Set TELEGRAM_TEST_JPEG to the Wolf-positive 800x600 JPEG}
+        target: /fixtures/wolf.jpg
+        read_only: true
+        bind:
+          create_host_path: false
+  event-manager:
+    restart: "no"
+    environment:
+      ALERT_CLASS: Wolf
+      ALERT_MIN_CONFIDENCE: "0.60"
+      ALERT_CONSECUTIVE_FRAMES: "1"
+      FRAME_MAX_AGE_SECONDS: "45"
+      ALERT_MAX_AGE_SECONDS: "60"
+      TELEGRAM_MODE: enabled
+      TELEGRAM_COOLDOWN_SECONDS: "3600"
+      TELEGRAM_MAX_ATTEMPTS: "1"
+      SPEAKER_MODE: disabled
+    ports:
+      - "127.0.0.1:0:8003"
